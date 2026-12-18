@@ -7,6 +7,7 @@ import {
 const batteryDrain: BatteryDrain = {
   type: "BatteryDrain",
   recoverBattery: 2,
+  shouldActivateEffectLast: false,
   batteryDecrease: -2,
 };
 

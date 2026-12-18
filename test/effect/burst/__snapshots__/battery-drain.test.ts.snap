@@ -7,6 +7,7 @@ exports[`バッテリードレインが正しく適用できる 1`] = `
     "burst": {
       "batteryDecrease": -2,
       "recoverBattery": 2,
+      "shouldActivateEffectLast": false,
       "type": "BatteryDrain",
     },
     "burstPlayer": "burstPlayer",
@@ -67,6 +68,7 @@ exports[`バッテリードレインが正しく適用できる 1`] = `
         "burst": {
           "batteryDecrease": -2,
           "recoverBattery": 2,
+          "shouldActivateEffectLast": false,
           "type": "BatteryDrain",
         },
         "effects": [],

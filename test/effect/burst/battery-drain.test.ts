@@ -16,6 +16,7 @@ const burstPlayer: PlayerState = {
     burst: {
       type: "BatteryDrain",
       recoverBattery: 2,
+      shouldActivateEffectLast: false,
       batteryDecrease: -2,
     },
   },

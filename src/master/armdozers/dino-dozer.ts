@@ -13,6 +13,7 @@ export const DinoDozer: Armdozer = {
   burst: {
     type: "BatteryDrain",
     recoverBattery: 2,
+    shouldActivateEffectLast: false,
     batteryDecrease: -2,
   },
 };
