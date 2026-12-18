@@ -8,7 +8,6 @@ import {
 import { BuffPower, BuffPowerSchema } from "./buff-power";
 import { ContinuousAttack, ContinuousAttackSchema } from "./continuous-attack";
 import { EffectClear, EffectClearSchema } from "./effect-clear";
-import { ForceTurnEnd, ForceTurnEndSchema } from "./force-turn-end";
 import { Ineffective, IneffectiveSchema } from "./ineffective";
 import { LightningBarrier, LightningBarrierSchema } from "./lightning-barrier";
 import { RecoverBattery, RecoverBatterySchema } from "./recover-battery";
@@ -21,7 +20,6 @@ export type Burst =
   | ContinuousAttack
   | BatteryLimitBreak
   | BatteryDrain
-  | ForceTurnEnd
   | Ineffective
   | EffectClear;
 
@@ -33,7 +31,6 @@ export const BurstSchema = z.union([
   ContinuousAttackSchema,
   BatteryLimitBreakSchema,
   BatteryDrainSchema,
-  ForceTurnEndSchema,
   IneffectiveSchema,
   EffectClearSchema,
 ]);
