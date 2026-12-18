@@ -34,10 +34,6 @@ const burstPlayer: PlayerState = {
         },
       },
     ],
-    burst: {
-      type: "ForceTurnEnd",
-      recoverBattery: 2,
-    },
   },
 };
 

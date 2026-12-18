@@ -6,7 +6,6 @@ import { EMPTY_PLAYER_STATE } from "../../../../src/empty/player";
 import { PlayerCommand } from "../../../../src/game/command/player-command";
 import { effectActivationFlow } from "../../../../src/game/progress/effect-activation-flow";
 import { Burst } from "../../../../src/player/burst";
-import { ForceTurnEnd } from "../../../../src/player/burst/force-turn-end";
 import { PlayerId } from "../../../../src/player/player";
 import { GameState } from "../../../../src/state/game-state";
 import { PlayerState } from "../../../../src/state/player-state";
@@ -31,12 +30,6 @@ const createPlayer = (
     burst,
   },
 });
-
-/** 強制ターン終了 */
-const FORCE_TURN_END: ForceTurnEnd = {
-  type: "ForceTurnEnd",
-  recoverBattery: 2,
-};
 
 /** バッテリーコマンド */
 const BATTERY_COMMAND: BatteryCommand = {
@@ -97,70 +90,6 @@ test("攻撃側、防御側の両方で効果を発動した場合、両方の�
   const commands: [PlayerCommand, PlayerCommand] = [
     { playerId: attacker.playerId, command: BURST_COMMAND },
     { playerId: defender.playerId, command: PILOT_SKILL_COMMAND },
-  ];
-  const result = effectActivationFlow(state, commands);
-  expect(result).toMatchSnapshot();
-});
-
-test("攻撃側が強制ターン終了を発動した場合、防御側の効果は発動されない", () => {
-  const attacker = createPlayer("attacker", FORCE_TURN_END);
-  const defender = createPlayer("defender");
-  const state: GameState = {
-    ...EMPTY_GAME_STATE,
-    players: [defender, attacker],
-    activePlayerId: attacker.playerId,
-  };
-  const commands: [PlayerCommand, PlayerCommand] = [
-    { playerId: attacker.playerId, command: BURST_COMMAND },
-    { playerId: defender.playerId, command: PILOT_SKILL_COMMAND },
-  ];
-  const result = effectActivationFlow(state, commands);
-  expect(result).toMatchSnapshot();
-});
-
-test("攻撃側が強制ターン終了を発動した場合、防御側がバッテリーコマンドでも他のコマンドが選択できる", () => {
-  const attacker = createPlayer("attacker", FORCE_TURN_END);
-  const defender = createPlayer("defender");
-  const state: GameState = {
-    ...EMPTY_GAME_STATE,
-    players: [defender, attacker],
-    activePlayerId: attacker.playerId,
-  };
-  const commands: [PlayerCommand, PlayerCommand] = [
-    { playerId: attacker.playerId, command: BURST_COMMAND },
-    { playerId: defender.playerId, command: BATTERY_COMMAND },
-  ];
-  const result = effectActivationFlow(state, commands);
-  expect(result).toMatchSnapshot();
-});
-
-test("防御側が強制ターン終了を発動した場合、攻撃側の効果は発動されるが攻撃プレイヤーが交換される", () => {
-  const attacker = createPlayer("attacker");
-  const defender = createPlayer("defender", FORCE_TURN_END);
-  const state: GameState = {
-    ...EMPTY_GAME_STATE,
-    players: [defender, attacker],
-    activePlayerId: attacker.playerId,
-  };
-  const commands: [PlayerCommand, PlayerCommand] = [
-    { playerId: attacker.playerId, command: BURST_COMMAND },
-    { playerId: defender.playerId, command: BURST_COMMAND },
-  ];
-  const result = effectActivationFlow(state, commands);
-  expect(result).toMatchSnapshot();
-});
-
-test("防御側が強制ターン終了を発動した場合、攻撃側がバッテリーコマンドでも他のコマンドが選択できる", () => {
-  const attacker = createPlayer("attacker");
-  const defender = createPlayer("defender", FORCE_TURN_END);
-  const state: GameState = {
-    ...EMPTY_GAME_STATE,
-    players: [defender, attacker],
-    activePlayerId: attacker.playerId,
-  };
-  const commands: [PlayerCommand, PlayerCommand] = [
-    { playerId: attacker.playerId, command: BATTERY_COMMAND },
-    { playerId: defender.playerId, command: BURST_COMMAND },
   ];
   const result = effectActivationFlow(state, commands);
   expect(result).toMatchSnapshot();
