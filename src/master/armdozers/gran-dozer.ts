@@ -12,6 +12,6 @@ export const GranDozer: Armdozer = {
   speed: 800,
   burst: {
     type: "EffectClear",
-    recoverBattery: 1,
+    recoverBattery: 2,
   },
 };
