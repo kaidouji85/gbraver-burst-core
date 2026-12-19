@@ -127,7 +127,7 @@ test("攻撃側、防御側の両方で効果を発動し、攻撃側・防御�
   };
   const commands: [PlayerCommand, PlayerCommand] = [
     { playerId: attacker.playerId, command: BURST_COMMAND },
-    { playerId: defender.playerId, command: PILOT_SKILL_COMMAND },
+    { playerId: defender.playerId, command: BURST_COMMAND },
   ];
   const result = effectActivationFlow(state, commands);
   expect(result).toMatchSnapshot();
