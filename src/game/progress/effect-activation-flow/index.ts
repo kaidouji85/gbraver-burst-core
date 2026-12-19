@@ -63,8 +63,8 @@ export function effectActivationFlow(
   const attackerFirstCommands = [attackerCommand, defenderCommand];
   const orderedCommands =
     attackerEffect && shouldActivateLast(attackerEffect)
-      ? attackerFirstCommands
-      : attackerFirstCommands.toReversed();
+      ? attackerFirstCommands.toReversed()
+      : attackerFirstCommands;
   const initial = { state: lastState, history: [] };
   const stateActivatedEffect = orderedCommands.reduce(
     (ac: { state: GameState; history: GameState[] }, command) => {
