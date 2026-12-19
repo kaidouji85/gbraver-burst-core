@@ -1,39 +1,9 @@
-import { Command } from "../../../command/command";
 import { inputCommand } from "../../../effect/input-command";
-import { Burst } from "../../../player/burst";
-import { PilotSkill } from "../../../player/pilot/pilot-skill";
 import { GameState } from "../../../state/game-state";
-import { PlayerState } from "../../../state/player-state";
 import { PlayerCommand } from "../../command/player-command";
 import { activateEffectOrNot } from "./activate-effect-or-not";
-
-/**
- * 選択したコマンドに応じた発動するべき効果を取得する
- * @param player プレイヤーステート
- * @param command 選択したコマンド
- * @returns 発動する効果、効果発動がないコマンドの場合はnullを返す
- */
-const getActivateEffect = (
-  player: PlayerState,
-  command: Command,
-): Burst | PilotSkill | null => {
-  switch (command.type) {
-    case "BURST_COMMAND":
-      return player.armdozer.burst;
-    case "PILOT_SKILL_COMMAND":
-      return player.pilot.skill;
-    default:
-      return null;
-  }
-};
-
-/**
- * 攻撃ターンでも後から効果を発動するべきか否かを判定する
- * @param effect 攻撃側が発動する効果
- * @returns 判定結果、trueで後から効果を発動する
- */
-const shouldActivateLast = (effect: Burst | PilotSkill) =>
-  effect.type === "EffectClear";
+import { getActivateEffect } from "./get-activate-effect";
+import { shouldActivateLast } from "./should-activate-last";
 
 /**
  * 効果発動フロー
