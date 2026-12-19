@@ -14,13 +14,12 @@ export function activateEffectOrNot(
   state: GameState,
   command: PlayerCommand,
 ): GameState | null {
-  if (command.command.type === "BURST_COMMAND") {
-    return burst(state, command.playerId);
+  switch (command.command.type) {
+    case "BURST_COMMAND":
+      return burst(state, command.playerId);
+    case "PILOT_SKILL_COMMAND":
+      return pilotSkill(state, command.playerId);
+    default:
+      return null;
   }
-
-  if (command.command.type === "PILOT_SKILL_COMMAND") {
-    return pilotSkill(state, command.playerId);
-  }
-
-  return null;
 }
