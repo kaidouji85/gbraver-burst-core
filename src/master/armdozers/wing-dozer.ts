@@ -5,11 +5,11 @@ import { ArmdozerIds } from "./armdozer-ids";
 export const WingDozer: Armdozer = {
   id: ArmdozerIds.WING_DOZER,
   name: "ウィングドーザ",
-  maxHp: 2700,
+  maxHp: 2600,
   maxBattery: 5,
   batteryAutoRecovery: 3,
   power: 2200,
-  speed: 2200,
+  speed: 2300,
   burst: {
     type: "ContinuousAttack",
     recoverBattery: 3,
