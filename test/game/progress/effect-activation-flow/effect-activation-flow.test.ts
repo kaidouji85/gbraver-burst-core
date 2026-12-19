@@ -47,6 +47,12 @@ const PILOT_SKILL_COMMAND: PilotSkillCommand = {
   type: "PILOT_SKILL_COMMAND",
 };
 
+/** 攻撃側でも最後に効果が適用されるバースト */
+const SHOULD_ACTIVATE_LAST_BURST: Burst = {
+  type: "EffectClear",
+  recoverBattery: 2,
+};
+
 test("攻撃側だけが効果発動した場合、防御側は何もせずにフローが進む", () => {
   const attacker = createPlayer("attacker");
   const defender = createPlayer("defender");
@@ -95,12 +101,25 @@ test("攻撃側、防御側の両方で効果を発動した場合、攻撃、�
   expect(result).toMatchSnapshot();
 });
 
-test("攻撃側、防御側の両方で効果を発動しても、攻撃側が「効果クリア」を発動した場合、攻撃側が後から効果を発動する", () => {
-  const attacker = createPlayer("attacker", {
-    type: "EffectClear",
-    recoverBattery: 2,
-  });
+test("攻撃側、防御側の両方で効果を発動しても、攻撃側が最後に効果適用されるバーストの場合は、防御→攻撃の順で効果を適用する", () => {
+  const attacker = createPlayer("attacker", SHOULD_ACTIVATE_LAST_BURST);
   const defender = createPlayer("defender");
+  const state: GameState = {
+    ...EMPTY_GAME_STATE,
+    players: [defender, attacker],
+    activePlayerId: attacker.playerId,
+  };
+  const commands: [PlayerCommand, PlayerCommand] = [
+    { playerId: attacker.playerId, command: BURST_COMMAND },
+    { playerId: defender.playerId, command: PILOT_SKILL_COMMAND },
+  ];
+  const result = effectActivationFlow(state, commands);
+  expect(result).toMatchSnapshot();
+});
+
+test("攻撃側、防御側の両方で効果を発動し、攻撃側・防御側が最後に効果適用されるバーストの場合は、防御→攻撃の順で効果を適用する", () => {
+  const attacker = createPlayer("attacker", SHOULD_ACTIVATE_LAST_BURST);
+  const defender = createPlayer("defender", SHOULD_ACTIVATE_LAST_BURST);
   const state: GameState = {
     ...EMPTY_GAME_STATE,
     players: [defender, attacker],

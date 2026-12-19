@@ -1,5 +1,286 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`攻撃側、防御側の両方で効果を発動し、攻撃側・防御側が最後に効果適用されるバーストの場合は、防御→攻撃の順で効果を適用する 1`] = `
+[
+  {
+    "activePlayerId": "attacker",
+    "effect": {
+      "invokerId": "defender",
+      "name": "PilotSkillEffect",
+      "skill": {
+        "recoverBattery": 2,
+        "type": "RecoverBatterySkill",
+      },
+    },
+    "players": [
+      {
+        "armdozer": {
+          "battery": 5,
+          "batteryAutoRecovery": 3,
+          "burst": {
+            "recoverBattery": 2,
+            "type": "EffectClear",
+          },
+          "effects": [],
+          "enableBurst": true,
+          "hp": 3000,
+          "id": "id",
+          "maxBattery": 5,
+          "maxHp": 3000,
+          "name": "name",
+          "power": 2000,
+          "speed": 2000,
+        },
+        "pilot": {
+          "enableSkill": false,
+          "id": "EMPTY_PLAYER",
+          "name": "名無し",
+          "skill": {
+            "recoverBattery": 2,
+            "type": "RecoverBatterySkill",
+          },
+        },
+        "playerId": "defender",
+      },
+      {
+        "armdozer": {
+          "battery": 5,
+          "batteryAutoRecovery": 3,
+          "burst": {
+            "recoverBattery": 2,
+            "type": "EffectClear",
+          },
+          "effects": [],
+          "enableBurst": true,
+          "hp": 3000,
+          "id": "id",
+          "maxBattery": 5,
+          "maxHp": 3000,
+          "name": "name",
+          "power": 2000,
+          "speed": 2000,
+        },
+        "pilot": {
+          "enableSkill": true,
+          "id": "EMPTY_PLAYER",
+          "name": "名無し",
+          "skill": {
+            "recoverBattery": 2,
+            "type": "RecoverBatterySkill",
+          },
+        },
+        "playerId": "attacker",
+      },
+    ],
+  },
+  {
+    "activePlayerId": "attacker",
+    "effect": {
+      "burst": {
+        "recoverBattery": 2,
+        "type": "EffectClear",
+      },
+      "burstPlayer": "attacker",
+      "name": "BurstEffect",
+    },
+    "players": [
+      {
+        "armdozer": {
+          "battery": 5,
+          "batteryAutoRecovery": 3,
+          "burst": {
+            "recoverBattery": 2,
+            "type": "EffectClear",
+          },
+          "effects": [],
+          "enableBurst": true,
+          "hp": 3000,
+          "id": "id",
+          "maxBattery": 5,
+          "maxHp": 3000,
+          "name": "name",
+          "power": 2000,
+          "speed": 2000,
+        },
+        "pilot": {
+          "enableSkill": false,
+          "id": "EMPTY_PLAYER",
+          "name": "名無し",
+          "skill": {
+            "recoverBattery": 2,
+            "type": "RecoverBatterySkill",
+          },
+        },
+        "playerId": "defender",
+      },
+      {
+        "armdozer": {
+          "battery": 5,
+          "batteryAutoRecovery": 3,
+          "burst": {
+            "recoverBattery": 2,
+            "type": "EffectClear",
+          },
+          "effects": [],
+          "enableBurst": false,
+          "hp": 3000,
+          "id": "id",
+          "maxBattery": 5,
+          "maxHp": 3000,
+          "name": "name",
+          "power": 2000,
+          "speed": 2000,
+        },
+        "pilot": {
+          "enableSkill": true,
+          "id": "EMPTY_PLAYER",
+          "name": "名無し",
+          "skill": {
+            "recoverBattery": 2,
+            "type": "RecoverBatterySkill",
+          },
+        },
+        "playerId": "attacker",
+      },
+    ],
+  },
+  {
+    "activePlayerId": "attacker",
+    "effect": {
+      "name": "InputCommand",
+      "players": [
+        {
+          "command": [
+            {
+              "battery": 0,
+              "type": "BATTERY_COMMAND",
+            },
+            {
+              "battery": 1,
+              "type": "BATTERY_COMMAND",
+            },
+            {
+              "battery": 2,
+              "type": "BATTERY_COMMAND",
+            },
+            {
+              "battery": 3,
+              "type": "BATTERY_COMMAND",
+            },
+            {
+              "battery": 4,
+              "type": "BATTERY_COMMAND",
+            },
+            {
+              "battery": 5,
+              "type": "BATTERY_COMMAND",
+            },
+            {
+              "type": "PILOT_SKILL_COMMAND",
+            },
+          ],
+          "playerId": "attacker",
+          "selectable": true,
+        },
+        {
+          "command": [
+            {
+              "battery": 0,
+              "type": "BATTERY_COMMAND",
+            },
+            {
+              "battery": 1,
+              "type": "BATTERY_COMMAND",
+            },
+            {
+              "battery": 2,
+              "type": "BATTERY_COMMAND",
+            },
+            {
+              "battery": 3,
+              "type": "BATTERY_COMMAND",
+            },
+            {
+              "battery": 4,
+              "type": "BATTERY_COMMAND",
+            },
+            {
+              "battery": 5,
+              "type": "BATTERY_COMMAND",
+            },
+            {
+              "type": "BURST_COMMAND",
+            },
+          ],
+          "playerId": "defender",
+          "selectable": true,
+        },
+      ],
+    },
+    "players": [
+      {
+        "armdozer": {
+          "battery": 5,
+          "batteryAutoRecovery": 3,
+          "burst": {
+            "recoverBattery": 2,
+            "type": "EffectClear",
+          },
+          "effects": [],
+          "enableBurst": true,
+          "hp": 3000,
+          "id": "id",
+          "maxBattery": 5,
+          "maxHp": 3000,
+          "name": "name",
+          "power": 2000,
+          "speed": 2000,
+        },
+        "pilot": {
+          "enableSkill": false,
+          "id": "EMPTY_PLAYER",
+          "name": "名無し",
+          "skill": {
+            "recoverBattery": 2,
+            "type": "RecoverBatterySkill",
+          },
+        },
+        "playerId": "defender",
+      },
+      {
+        "armdozer": {
+          "battery": 5,
+          "batteryAutoRecovery": 3,
+          "burst": {
+            "recoverBattery": 2,
+            "type": "EffectClear",
+          },
+          "effects": [],
+          "enableBurst": false,
+          "hp": 3000,
+          "id": "id",
+          "maxBattery": 5,
+          "maxHp": 3000,
+          "name": "name",
+          "power": 2000,
+          "speed": 2000,
+        },
+        "pilot": {
+          "enableSkill": true,
+          "id": "EMPTY_PLAYER",
+          "name": "名無し",
+          "skill": {
+            "recoverBattery": 2,
+            "type": "RecoverBatterySkill",
+          },
+        },
+        "playerId": "attacker",
+      },
+    ],
+  },
+]
+`;
+
 exports[`攻撃側、防御側の両方で効果を発動した場合、攻撃、防御の順番で効果を適用する 1`] = `
 [
   {
@@ -312,7 +593,7 @@ exports[`攻撃側、防御側の両方で効果を発動した場合、攻撃�
 ]
 `;
 
-exports[`攻撃側、防御側の両方で効果を発動しても、攻撃側が「効果クリア」を発動した場合、攻撃側が後から効果を発動する 1`] = `
+exports[`攻撃側、防御側の両方で効果を発動しても、攻撃側が最後に効果適用されるバーストの場合は、防御→攻撃の順で効果を適用する 1`] = `
 [
   {
     "activePlayerId": "attacker",
