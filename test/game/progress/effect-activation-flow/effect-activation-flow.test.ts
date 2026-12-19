@@ -79,8 +79,27 @@ test("防御側だけが効果発動した場合、攻撃側はなにもせず�
   expect(result).toMatchSnapshot();
 });
 
-test("攻撃側、防御側の両方で効果を発動した場合、両方の効果を発動してフローが進む", () => {
+test("攻撃側、防御側の両方で効果を発動した場合、攻撃、防御の順番で効果を適用する", () => {
   const attacker = createPlayer("attacker");
+  const defender = createPlayer("defender");
+  const state: GameState = {
+    ...EMPTY_GAME_STATE,
+    players: [defender, attacker],
+    activePlayerId: attacker.playerId,
+  };
+  const commands: [PlayerCommand, PlayerCommand] = [
+    { playerId: attacker.playerId, command: BURST_COMMAND },
+    { playerId: defender.playerId, command: PILOT_SKILL_COMMAND },
+  ];
+  const result = effectActivationFlow(state, commands);
+  expect(result).toMatchSnapshot();
+});
+
+test("攻撃側、防御側の両方で効果を発動しても、攻撃側が「効果クリア」を発動した場合、攻撃側が後から効果を発動する", () => {
+  const attacker = createPlayer("attacker", {
+    type: "EffectClear",
+    recoverBattery: 2,
+  });
   const defender = createPlayer("defender");
   const state: GameState = {
     ...EMPTY_GAME_STATE,
