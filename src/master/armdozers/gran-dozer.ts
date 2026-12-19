@@ -5,11 +5,11 @@ import { ArmdozerIds } from "./armdozer-ids";
 export const GranDozer: Armdozer = {
   id: ArmdozerIds.GRAN_DOZER,
   name: "グランドーザ",
-  maxHp: 3400,
+  maxHp: 3300,
   maxBattery: 5,
   batteryAutoRecovery: 3,
   power: 3000,
-  speed: 700,
+  speed: 800,
   burst: {
     type: "EffectClear",
     recoverBattery: 2,
