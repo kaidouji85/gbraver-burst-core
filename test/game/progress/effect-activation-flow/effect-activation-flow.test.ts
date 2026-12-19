@@ -95,7 +95,7 @@ test("攻撃側、防御側の両方で効果を発動した場合、攻撃、�
   expect(result).toMatchSnapshot();
 });
 
-test("攻撃側、防御側の両方で効果を発動しても、攻撃側が「効果消去」を発動した場合、攻撃側が後から効果を発動する", () => {
+test("攻撃側、防御側の両方で効果を発動しても、攻撃側が「効果クリア」を発動した場合、攻撃側が後から効果を発動する", () => {
   const attacker = createPlayer("attacker", {
     type: "EffectClear",
     recoverBattery: 2,
