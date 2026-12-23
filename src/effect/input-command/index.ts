@@ -1,8 +1,9 @@
 import type { Command } from "../../command/command";
-import { PlayerCommand } from "../../game/command/player-command";
 import type { GameState, GameStateX } from "../../state/game-state";
 import type { PlayerState } from "../../state/player-state";
 import type { InputCommand, NoChoice, Selectable } from "./input-command";
+
+import { PlayerCommand } from "../../game/command/player-command";
 import { selectableBatteryCommand } from "./selectable-battery-command";
 import { selectableBurstCommand } from "./selectable-burst-command";
 import { selectablePilotSkillCommand } from "./selectable-pilot-skill-command";

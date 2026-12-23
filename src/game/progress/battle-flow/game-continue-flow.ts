@@ -1,3 +1,5 @@
+import type { GameState } from "../../../state/game-state";
+
 import {
   canContinuousActive,
   continuousActive,
@@ -5,7 +7,6 @@ import {
 import { inputCommand } from "../../../effect/input-command";
 import { turnChange } from "../../../effect/turn-change";
 import { updateRemainingTurn } from "../../../effect/update-remaining-turn";
-import type { GameState } from "../../../state/game-state";
 import { startGameFlow } from "../../game-flow";
 
 /**
