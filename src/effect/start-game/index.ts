@@ -14,11 +14,7 @@ export function startGame(players: [Player, Player]): GameStateX<StartGame> {
   const playerStates = players.map((v) => createPlayerState(v));
   return {
     players: playerStates,
-    activePlayerId: getFirstTurnPlayer(
-      playerStates[0],
-      playerStates[1],
-      Math.random(),
-    ),
+    activePlayerId: getFirstTurnPlayer(playerStates[0], playerStates[1], Math.random()),
     effect: {
       name: "StartGame",
     },

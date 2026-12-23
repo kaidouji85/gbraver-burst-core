@@ -1,7 +1,4 @@
-import {
-  BatteryDrain,
-  BatteryDrainSchema,
-} from "../../../src/player/burst/battery-drain";
+import { BatteryDrain, BatteryDrainSchema } from "../../../src/player/burst/battery-drain";
 
 /** 有効なBatteryLimitDrain */
 const batteryDrain: BatteryDrain = {

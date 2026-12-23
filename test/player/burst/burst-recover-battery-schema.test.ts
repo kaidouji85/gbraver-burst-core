@@ -9,9 +9,7 @@ const burstRecoverBattery: BurstRecoverBattery = {
 };
 
 test("BurstRecoverBatteryはパースできる", () => {
-  expect(BurstRecoverBatterySchema.parse(burstRecoverBattery)).toEqual(
-    burstRecoverBattery,
-  );
+  expect(BurstRecoverBatterySchema.parse(burstRecoverBattery)).toEqual(burstRecoverBattery);
 });
 
 test("文字からJSONパースしたオブジェクトでも、正しくパースできる", () => {

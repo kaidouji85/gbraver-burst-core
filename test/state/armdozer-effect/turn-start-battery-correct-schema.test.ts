@@ -22,9 +22,7 @@ test("TurnStartBatteryCorrectはパースできる", () => {
 test("文字からJSONパースしたオブジェクトでも、正しくパースできる", () => {
   const str = JSON.stringify(turnStartBatteryCorrect);
   const data = JSON.parse(str);
-  expect(TurnStartBatteryCorrectSchema.parse(data)).toEqual(
-    turnStartBatteryCorrect,
-  );
+  expect(TurnStartBatteryCorrectSchema.parse(data)).toEqual(turnStartBatteryCorrect);
 });
 
 test("TurnStartBatteryCorrect以外はパースできない", () => {

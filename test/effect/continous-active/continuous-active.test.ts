@@ -40,10 +40,7 @@ const TURN_START_BATTERY_CORRECT: TurnStartBatteryCorrect = {
  * @param effects 現在の効果
  * @returns 生成結果
  */
-const createAttacker = (
-  battery: number,
-  effects: ArmdozerEffect[],
-): PlayerState => ({
+const createAttacker = (battery: number, effects: ArmdozerEffect[]): PlayerState => ({
   ...EMPTY_PLAYER_STATE,
   playerId: "attacker",
   armdozer: {

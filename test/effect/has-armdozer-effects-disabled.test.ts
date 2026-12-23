@@ -16,9 +16,7 @@ const correctPower: CorrectPower = {
 };
 
 test("アームドーザ効果無効をもつ場合はtrueを返す", () => {
-  expect(
-    hasArmdozerEffectsDisabled([armdozerEffectDisabled, correctPower]),
-  ).toBe(true);
+  expect(hasArmdozerEffectsDisabled([armdozerEffectDisabled, correctPower])).toBe(true);
 });
 
 test("アームドーザ効果無効がない場合はfalseを返す", () => {

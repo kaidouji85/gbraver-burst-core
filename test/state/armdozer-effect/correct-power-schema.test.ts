@@ -1,7 +1,4 @@
-import {
-  CorrectPower,
-  CorrectPowerSchema,
-} from "../../../src/state/armdozer-effect/correct-power";
+import { CorrectPower, CorrectPowerSchema } from "../../../src/state/armdozer-effect/correct-power";
 
 /** 有効なCorrectPower */
 const correctPower: CorrectPower = {

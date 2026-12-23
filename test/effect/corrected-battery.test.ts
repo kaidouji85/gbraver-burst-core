@@ -8,9 +8,7 @@ import { BatteryCorrection } from "../../src/state/armdozer-effect/battery-corre
  * @param batteryCorrection バッテリー補正値
  * @returns 生成結果
  */
-const createBatteryCorrection = (
-  batteryCorrection: number,
-): BatteryCorrection => ({
+const createBatteryCorrection = (batteryCorrection: number): BatteryCorrection => ({
   type: "BatteryCorrection",
   batteryCorrection,
   period: { type: "TurnLimit", remainingTurn: 1 },

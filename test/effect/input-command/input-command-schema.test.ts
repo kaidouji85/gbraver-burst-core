@@ -2,9 +2,7 @@ import { InputCommandSchema } from "../../../src/effect/input-command/input-comm
 import { validInputCommand } from "./valid-input-command";
 
 test("InputCommandはパースできる", () => {
-  expect(InputCommandSchema.parse(validInputCommand)).toEqual(
-    validInputCommand,
-  );
+  expect(InputCommandSchema.parse(validInputCommand)).toEqual(validInputCommand);
 });
 
 test("文字からJSONパースしたオブジェクトでも、正しくパースできる", () => {

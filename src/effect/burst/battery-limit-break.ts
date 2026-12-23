@@ -11,10 +11,7 @@ import { BurstInvokeResult } from "./burst-invoke-result";
  * @param burst バースト情報
  * @returns バースト発動後のステート
  */
-function updateInvoker(
-  invoker: PlayerState,
-  burst: BatteryLimitBreak,
-): PlayerState {
+function updateInvoker(invoker: PlayerState, burst: BatteryLimitBreak): PlayerState {
   const updatedArmdozer: ArmdozerState = {
     ...invoker.armdozer,
     maxBattery: burst.maxBattery,
@@ -23,10 +20,7 @@ function updateInvoker(
     ...invoker,
     armdozer: {
       ...updatedArmdozer,
-      battery: getRecoverBattery(
-        { ...invoker, armdozer: updatedArmdozer },
-        burst.recoverBattery,
-      ),
+      battery: getRecoverBattery({ ...invoker, armdozer: updatedArmdozer }, burst.recoverBattery),
     },
   };
 }
@@ -36,9 +30,7 @@ function updateInvoker(
  * @param params バースト発動情報
  * @returns バースト発動結果
  */
-export function batteryLimitBreak(
-  params: BurstInvokeParams<BatteryLimitBreak>,
-): BurstInvokeResult {
+export function batteryLimitBreak(params: BurstInvokeParams<BatteryLimitBreak>): BurstInvokeResult {
   const { invoker, other, burst } = params;
   return {
     invoker: updateInvoker(invoker, burst),

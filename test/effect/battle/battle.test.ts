@@ -42,10 +42,7 @@ test("戦闘を実行した後の状態に正しく更新できる", () => {
   });
   const expected = {
     ...lastState,
-    players: [
-      { ...defender, armdozer: { ...defender.armdozer, hp: 1000 } },
-      attacker,
-    ],
+    players: [{ ...defender, armdozer: { ...defender.armdozer, hp: 1000 } }, attacker],
     effect: {
       name: "Battle",
       attacker: "attacker",

@@ -9,10 +9,7 @@ import { ReflectParam } from "./reflect";
  * @param damagedPlayer ダメージ反射されるプレイヤー
  * @returns ダメージ
  */
-export function reflectDamage(
-  reflect: ReflectParam,
-  damagedPlayer: PlayerState,
-): number {
+export function reflectDamage(reflect: ReflectParam, damagedPlayer: PlayerState): number {
   const reduction = hasDamageHalved(damagedPlayer.armdozer.effects) ? 0.5 : 1;
   const damage = toMinDamage(reflect.damage * reduction);
   return Math.max(damage, 0);

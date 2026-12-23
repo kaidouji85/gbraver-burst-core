@@ -70,29 +70,19 @@ type InputCommandParams = {
  * @param params パラメータ
  * @returns 更新結果
  */
-export function inputCommand(
-  params: InputCommandParams,
-): GameStateX<InputCommand> {
+export function inputCommand(params: InputCommandParams): GameStateX<InputCommand> {
   const { lastState, noChoices } = params;
-  const attacker = lastState.players.find(
-    (v) => v.playerId === lastState.activePlayerId,
-  );
-  const defender = lastState.players.find(
-    (v) => v.playerId !== lastState.activePlayerId,
-  );
+  const attacker = lastState.players.find((v) => v.playerId === lastState.activePlayerId);
+  const defender = lastState.players.find((v) => v.playerId !== lastState.activePlayerId);
   if (!attacker || !defender) {
     throw new Error("not found attacker or defender");
   }
 
-  const attackerNoChoice = noChoices.find(
-    (v) => v.playerId === attacker.playerId,
-  );
+  const attackerNoChoice = noChoices.find((v) => v.playerId === attacker.playerId);
   const nextAttackerCommand = attackerNoChoice
     ? noChoice(attacker, attackerNoChoice.command)
     : selectable(attacker);
-  const defenderNoChoice = noChoices.find(
-    (v) => v.playerId === defender.playerId,
-  );
+  const defenderNoChoice = noChoices.find((v) => v.playerId === defender.playerId);
   const nextDefenderCommand = defenderNoChoice
     ? noChoice(defender, defenderNoChoice.command)
     : selectable(defender);

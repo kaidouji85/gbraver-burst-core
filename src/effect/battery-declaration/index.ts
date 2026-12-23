@@ -20,9 +20,7 @@ type Options = {
  * @param options オプション
  * @returns 更新結果、実行不可能な場合はnullを返す
  */
-export function batteryDeclaration(
-  options: Options,
-): GameStateX<BatteryDeclaration> {
+export function batteryDeclaration(options: Options): GameStateX<BatteryDeclaration> {
   const { lastState, attackerCommand, defenderCommand } = options;
   const { playerId: attackerId, command: attackerBattery } = attackerCommand;
   const { playerId: defenderId, command: defenderBattery } = defenderCommand;
@@ -34,22 +32,15 @@ export function batteryDeclaration(
   }
 
   const updatedPlayers = lastState.players.map((p) => {
-    const batteryCommand =
-      p.playerId === attackerId ? attackerBattery : defenderBattery;
+    const batteryCommand = p.playerId === attackerId ? attackerBattery : defenderBattery;
     return consumePlayerBattery(p, batteryCommand);
   });
   const effect: BatteryDeclaration = {
     name: "BatteryDeclaration",
     attacker: attacker.playerId,
-    attackerBattery: correctedBattery(
-      attackerBattery,
-      attacker.armdozer.effects,
-    ),
+    attackerBattery: correctedBattery(attackerBattery, attacker.armdozer.effects),
     originalBatteryOfAttacker: attackerBattery.battery,
-    defenderBattery: correctedBattery(
-      defenderBattery,
-      defender.armdozer.effects,
-    ),
+    defenderBattery: correctedBattery(defenderBattery, defender.armdozer.effects),
     originalBatteryOfDefender: defenderBattery.battery,
   };
   return {

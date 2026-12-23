@@ -1,7 +1,4 @@
-import {
-  TurnChange,
-  TurnChangeSchema,
-} from "../../../src/effect/turn-change/turn-change";
+import { TurnChange, TurnChangeSchema } from "../../../src/effect/turn-change/turn-change";
 
 /** reason: "Normal" のTurnChange */
 const normal: TurnChange = {

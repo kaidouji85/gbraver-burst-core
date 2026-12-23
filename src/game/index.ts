@@ -116,8 +116,6 @@ export function startGBraverBurst(players: [Player, Player]): GBraverBurstCore {
  * @param data 再開するデータ
  * @returns Gブレイバーバースト
  */
-export function restoreGBraverBurst(
-  data: RestoreGBraverBurst,
-): GBraverBurstCore {
+export function restoreGBraverBurst(data: RestoreGBraverBurst): GBraverBurstCore {
   return new GBraverBurstCoreImpl(data.players, data.stateHistory);
 }

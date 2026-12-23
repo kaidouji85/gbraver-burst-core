@@ -30,12 +30,7 @@ test("アクティブプレイヤー継続を含まないことを正しく判�
 });
 
 test("複数アームドーザ効果の中にアクティブプレイヤー継続が含まれていても正しく判定できる", () => {
-  const effects = [
-    correctPower,
-    continuousActivePlayer,
-    continuousActivePlayer,
-    correctPower,
-  ];
+  const effects = [correctPower, continuousActivePlayer, continuousActivePlayer, correctPower];
   expect(hasContinuousActive(effects)).toBe(true);
 });
 

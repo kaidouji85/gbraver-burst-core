@@ -13,9 +13,7 @@ const halveCorrectPower: HalveCorrectPower = {
 };
 
 test("HalveCorrectPowerはパースできる", () => {
-  expect(HalveCorrectPowerSchema.parse(halveCorrectPower)).toEqual(
-    halveCorrectPower,
-  );
+  expect(HalveCorrectPowerSchema.parse(halveCorrectPower)).toEqual(halveCorrectPower);
 });
 
 test("文字からJSONパースしたオブジェクトでも、正しくパースできる", () => {

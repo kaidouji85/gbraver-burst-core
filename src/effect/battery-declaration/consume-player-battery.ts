@@ -7,10 +7,7 @@ import { PlayerState } from "../../state/player-state";
  * @param command バッテリーコマンド
  * @returns バッテリー消費後のステート
  */
-export function consumePlayerBattery(
-  origin: PlayerState,
-  command: BatteryCommand,
-): PlayerState {
+export function consumePlayerBattery(origin: PlayerState, command: BatteryCommand): PlayerState {
   return {
     ...origin,
     armdozer: {

@@ -20,9 +20,7 @@ const batteryRecoverSkip: BatteryRecoverSkip = {
  * @param correctBattery バッテリー補正値
  * @returns 生成結果
  */
-const createTurnStartBatteryCorrect = (
-  correctBattery: number,
-): TurnStartBatteryCorrect => ({
+const createTurnStartBatteryCorrect = (correctBattery: number): TurnStartBatteryCorrect => ({
   type: "TurnStartBatteryCorrect",
   correctBattery,
   period: {

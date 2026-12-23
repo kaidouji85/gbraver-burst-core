@@ -24,10 +24,7 @@ test("ダメージ反射を正しく適用できる", () => {
   });
   const expected = {
     ...lastState,
-    players: [
-      otherPlayer,
-      { ...damagedPlayer, armdozer: { ...damagedPlayer.armdozer, hp: 1000 } },
-    ],
+    players: [otherPlayer, { ...damagedPlayer, armdozer: { ...damagedPlayer.armdozer, hp: 1000 } }],
     effect: {
       name: "Reflect",
       damagedPlayer: "damagedPlayer",

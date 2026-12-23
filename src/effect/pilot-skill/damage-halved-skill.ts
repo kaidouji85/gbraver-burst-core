@@ -9,10 +9,7 @@ import { PilotSkillInvokeResult } from "./pilot-skill-invoke-result";
  * @param skill パイロットスキル情報
  * @returns パイロットスキル発動後のステート
  */
-const updateInvoker = (
-  invoker: PlayerState,
-  skill: DamageHalvedSkill,
-): PlayerState => ({
+const updateInvoker = (invoker: PlayerState, skill: DamageHalvedSkill): PlayerState => ({
   ...invoker,
   armdozer: {
     ...invoker.armdozer,

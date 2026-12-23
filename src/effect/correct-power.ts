@@ -16,9 +16,7 @@ export function hasHalveCorrectPower(effects: ArmdozerEffect[]): boolean {
  * @returns 計算結果
  */
 export function totalCorrectPower(effects: ArmdozerEffect[]): number {
-  return effects
-    .map((v) => (v.type === "CorrectPower" ? v.power : 0))
-    .reduce((a, b) => a + b, 0);
+  return effects.map((v) => (v.type === "CorrectPower" ? v.power : 0)).reduce((a, b) => a + b, 0);
 }
 
 /**

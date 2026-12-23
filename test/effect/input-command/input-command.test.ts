@@ -12,11 +12,7 @@ import { PlayerId } from "../../../src/player/player";
  * @param enableBurst バースト発動可能か否か、trueで発動可能
  * @returns 生成されたプレイヤー
  */
-const createPlayer = (
-  playerId: PlayerId,
-  battery: number,
-  enableBurst: boolean,
-) => ({
+const createPlayer = (playerId: PlayerId, battery: number, enableBurst: boolean) => ({
   ...EMPTY_PLAYER_STATE,
   playerId,
   armdozer: {
