@@ -8,19 +8,19 @@
     "email": "kaidouji85@gmail.com"
   },
   "dependencies": {
-    "ramda": "^0.32.0"
+    "ramda": "^0.33.0"
   },
   "devDependencies": {
     "@types/ramda": "^0.32.0",
-    "@vitest/coverage-v8": "^4.1.9",
+    "@vitest/coverage-v8": "^5.1.2",
     "cross-env": "^10.1.0",
     "dependency-cruiser": "^18.9.1",
     "npm-run-all": "^4.1.5",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
-    "rimraf": "^6.1.4",
-    "typescript": "^6.0.3",
-    "vitest": "^4.1.9",
+    "rimraf": "^6.1.6",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
   "engines": {
