@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`プレイヤーの状況に応じて、選択可能なコマンドがセットされる 1`] = `
 {
@@ -134,7 +134,7 @@ exports[`プレイヤーの状況に応じて、選択可能なコマンドが�
 }
 `;
 
-exports[`効果適用フロー後のコマンド入力フェイズ効果が正しく処理される: after-effect-activation 1`] = `
+exports[`効果適用フロー後のコマンド入力フェイズ効果が正しく処理される > after-effect-activation 1`] = `
 {
   "activePlayerId": "player02",
   "effect": {

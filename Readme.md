@@ -21,7 +21,7 @@ npm run build
 npm test
 
 # テスト用スナップショット更新
-npx jest -u
+npx vitest run -u
 
 # 型チェック
 npm run type-check
