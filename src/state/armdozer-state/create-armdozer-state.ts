@@ -1,5 +1,5 @@
-import { Armdozer } from "../../player/armdozer";
 import { ArmdozerState } from ".";
+import { Armdozer } from "../../player/armdozer";
 
 /**
  * アームドーザ基本ステータスから戦闘状態を生成する

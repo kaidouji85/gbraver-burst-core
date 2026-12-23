@@ -25,25 +25,14 @@ type Options = {
  * @returns 戦闘後の更新ステート、戦闘できない場合はnullを返す
  */
 export function battle(options: Options): GameStateX<Battle> {
-  const {
-    lastState,
-    attackerId,
-    attackerBattery,
-    defenderId,
-    defenderBattery,
-  } = options;
+  const { lastState, attackerId, attackerBattery, defenderId, defenderBattery } = options;
   const attacker = lastState.players.find((p) => p.playerId === attackerId);
   const defender = lastState.players.find((p) => p.playerId === defenderId);
   if (!attacker || !defender) {
     throw new Error("not found attacker or defender");
   }
 
-  const result = battleResult(
-    attacker,
-    attackerBattery,
-    defender,
-    defenderBattery,
-  );
+  const result = battleResult(attacker, attackerBattery, defender, defenderBattery);
   const updatedDefender = updateDefender(result, defender);
   const updatedPlayers = lastState.players.map((p) =>
     p.playerId === updatedDefender.playerId ? updatedDefender : p,

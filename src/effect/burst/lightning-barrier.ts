@@ -10,10 +10,7 @@ import { BurstInvokeResult } from "./burst-invoke-result";
  * @param burst バースト情報
  * @returns バースト発動後のステート
  */
-const updateInvoker = (
-  invoker: PlayerState,
-  burst: LightningBarrier,
-): PlayerState => ({
+const updateInvoker = (invoker: PlayerState, burst: LightningBarrier): PlayerState => ({
   ...invoker,
   armdozer: {
     ...invoker.armdozer,
@@ -38,9 +35,7 @@ const updateInvoker = (
  * @param params バースト発動情報
  * @returns バースト発動結果
  */
-export function lightningBarrier(
-  params: BurstInvokeParams<LightningBarrier>,
-): BurstInvokeResult {
+export function lightningBarrier(params: BurstInvokeParams<LightningBarrier>): BurstInvokeResult {
   const { invoker, other, burst } = params;
   return {
     invoker: updateInvoker(invoker, burst),

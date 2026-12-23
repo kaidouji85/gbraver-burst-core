@@ -19,10 +19,7 @@ export function totalBatteryCorrection(effects: ArmdozerEffect[]): number {
  * @param effects アームドーザ効果
  * @returns 補正後のバッテリー
  */
-export function correctedBattery(
-  command: BatteryCommand,
-  effects: ArmdozerEffect[],
-): number {
+export function correctedBattery(command: BatteryCommand, effects: ArmdozerEffect[]): number {
   if (command.battery <= 0 || hasArmdozerEffectsDisabled(effects)) {
     return command.battery;
   }

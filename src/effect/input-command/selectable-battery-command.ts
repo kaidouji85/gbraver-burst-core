@@ -9,9 +9,7 @@ import type { ArmdozerState } from "../../state/armdozer-state";
  * @param armdozer アームドーザの状態
  * @returns 計算結果
  */
-export function selectableBatteryCommand(
-  armdozer: ArmdozerState,
-): BatteryCommand[] {
+export function selectableBatteryCommand(armdozer: ArmdozerState): BatteryCommand[] {
   return R.range(0, armdozer.maxBattery + 1)
     .filter((v) => v <= armdozer.battery)
     .map((v) => ({

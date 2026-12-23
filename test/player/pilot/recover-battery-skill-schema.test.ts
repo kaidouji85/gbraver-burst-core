@@ -10,9 +10,7 @@ const recoverBatterySkill: RecoverBatterySkill = {
 };
 
 test("RecoverBatterySkillはパースできる", () => {
-  expect(RecoverBatterySkillSchema.parse(recoverBatterySkill)).toEqual(
-    recoverBatterySkill,
-  );
+  expect(RecoverBatterySkillSchema.parse(recoverBatterySkill)).toEqual(recoverBatterySkill);
 });
 
 test("文字からJSONパースしたオブジェクトでも、正しくパースできる", () => {

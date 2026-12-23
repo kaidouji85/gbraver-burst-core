@@ -4,28 +4,13 @@ import {
   ArmdozerEffectsDisabled,
   ArmdozerEffectsDisabledSchema,
 } from "./armdozer-effects-disabled";
-import {
-  BatteryCorrection,
-  BatteryCorrectionSchema,
-} from "./battery-correction";
-import {
-  BatteryRecoverSkip,
-  BatteryRecoverSkipSchema,
-} from "./battery-recover-skip";
-import {
-  ContinuousActivePlayer,
-  ContinuousActivePlayerSchema,
-} from "./continuous-active-player";
+import { BatteryCorrection, BatteryCorrectionSchema } from "./battery-correction";
+import { BatteryRecoverSkip, BatteryRecoverSkipSchema } from "./battery-recover-skip";
+import { ContinuousActivePlayer, ContinuousActivePlayerSchema } from "./continuous-active-player";
 import { CorrectPower, CorrectPowerSchema } from "./correct-power";
 import { DamageHalved, DamageHalvedSchema } from "./damage-halved";
-import {
-  EmptyArmdozerEffect,
-  EmptyArmdozerEffectSchema,
-} from "./empty-armdozer-effect";
-import {
-  HalveCorrectPower,
-  HalveCorrectPowerSchema,
-} from "./halve-correct-power";
+import { EmptyArmdozerEffect, EmptyArmdozerEffectSchema } from "./empty-armdozer-effect";
+import { HalveCorrectPower, HalveCorrectPowerSchema } from "./halve-correct-power";
 import { TryReflect, TryReflectSchema } from "./try-reflect";
 import {
   TurnStartBatteryCorrect,

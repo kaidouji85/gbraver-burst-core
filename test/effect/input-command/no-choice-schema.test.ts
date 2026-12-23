@@ -1,7 +1,4 @@
-import {
-  NoChoice,
-  NoChoiceSchema,
-} from "../../../src/effect/input-command/input-command";
+import { NoChoice, NoChoiceSchema } from "../../../src/effect/input-command/input-command";
 
 /** 有効なNoChoice */
 const noChoice: NoChoice = {

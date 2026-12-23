@@ -39,8 +39,4 @@ export const GameContinueSchema = z.object({
 export type GameEndJudging = GameOver | EvenMatch | GameContinue;
 
 /** GameEndJudging zodスキーマ */
-export const GameEndJudgingSchema = z.union([
-  GameOverSchema,
-  EvenMatchSchema,
-  GameContinueSchema,
-]);
+export const GameEndJudgingSchema = z.union([GameOverSchema, EvenMatchSchema, GameContinueSchema]);

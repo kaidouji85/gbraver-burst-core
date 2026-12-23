@@ -1,10 +1,7 @@
 import { z } from "zod";
 
 import { PlayerId, PlayerIdSchema } from "../../player/player";
-import {
-  BattleResult,
-  BattleResultSchema,
-} from "../battle/result/battle-result";
+import { BattleResult, BattleResultSchema } from "../battle/result/battle-result";
 
 /** 防御側の体勢を立て直す */
 export type RightItself = Readonly<{

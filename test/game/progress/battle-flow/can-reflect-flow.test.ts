@@ -43,30 +43,22 @@ const armdozerEffectDisabled: ArmdozerEffectsDisabled = {
 
 test("攻撃ヒットかつ防御側に効果無視が適用されていない場合、ダメージ反射フローを実行する", () => {
   const defender = createDefender([]);
-  expect(
-    canReflectFlow({ effect: attackHit, players: [defender, attacker] }),
-  ).toBe(true);
+  expect(canReflectFlow({ effect: attackHit, players: [defender, attacker] })).toBe(true);
 });
 
 test("攻撃ヒットかつ防御側に効果無視が適用されている場合、ダメージ反射フローを実行しない", () => {
   const defender = createDefender([armdozerEffectDisabled]);
-  expect(
-    canReflectFlow({ effect: attackHit, players: [defender, attacker] }),
-  ).toBe(false);
+  expect(canReflectFlow({ effect: attackHit, players: [defender, attacker] })).toBe(false);
 });
 
 test("攻撃ヒットでないかつ防御側に効果無視が適用されていない場合、ダメージ反射フローを実行しない", () => {
   const defender = createDefender([]);
-  expect(
-    canReflectFlow({ effect: notAttackHit, players: [defender, attacker] }),
-  ).toBe(false);
+  expect(canReflectFlow({ effect: notAttackHit, players: [defender, attacker] })).toBe(false);
 });
 
 test("攻撃ヒットでないかつ防御側に効果無視が適用されている場合、ダメージ反射フローを実行しない", () => {
   const defender = createDefender([armdozerEffectDisabled]);
-  expect(
-    canReflectFlow({ effect: notAttackHit, players: [defender, attacker] }),
-  ).toBe(false);
+  expect(canReflectFlow({ effect: notAttackHit, players: [defender, attacker] })).toBe(false);
 });
 
 test("防御側プレイヤーが存在しない場合、例外を投げる", () => {

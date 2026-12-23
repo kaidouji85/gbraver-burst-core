@@ -1,7 +1,4 @@
-import {
-  ArmdozerEffect,
-  ArmdozerEffectSchema,
-} from "../../../src/state/armdozer-effect";
+import { ArmdozerEffect, ArmdozerEffectSchema } from "../../../src/state/armdozer-effect";
 
 /** 有効なArmdozerEffect */
 const armdozerEffects: ArmdozerEffect[] = [

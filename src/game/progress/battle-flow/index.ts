@@ -46,13 +46,9 @@ export function battleFlow(
         doneBattle,
         ...startGameFlow(doneBattle, [
           (state) =>
-            canReflectFlow(doneBattle)
-              ? reflectFlow(state, attackerCommand.playerId)
-              : [],
+            canReflectFlow(doneBattle) ? reflectFlow(state, attackerCommand.playerId) : [],
           (state) =>
-            canRightItself(doneBattle.effect)
-              ? [rightItself(state, doneBattle.effect)]
-              : [],
+            canRightItself(doneBattle.effect) ? [rightItself(state, doneBattle.effect)] : [],
         ]),
       ];
     },

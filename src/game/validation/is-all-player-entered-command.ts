@@ -14,9 +14,7 @@ export function isAllPlayerEnteredCommand(
 ): boolean {
   return (
     players
-      .map((player) =>
-        commands.find((command) => command.playerId === player.playerId),
-      )
+      .map((player) => commands.find((command) => command.playerId === player.playerId))
       .filter((v) => v).length === 2
   );
 }

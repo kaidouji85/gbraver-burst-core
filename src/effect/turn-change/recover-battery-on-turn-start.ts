@@ -38,9 +38,7 @@ const onBatteryRecover = (player: PlayerState) => {
  * @param player プレイヤーステート
  * @returns 計算結果
  */
-export function recoverBatteryOnTurnStart(
-  player: PlayerState,
-): RecoverBatteryResult {
+export function recoverBatteryOnTurnStart(player: PlayerState): RecoverBatteryResult {
   const hasBatteryRecoverSkip = player.armdozer.effects.some(
     (e) => e.type === "BatteryRecoverSkip",
   );

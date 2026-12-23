@@ -23,7 +23,5 @@ test("バーストフラグがONならバーストが使える", () => {
 });
 
 test("バーストフラグがOFFならバーストが使える", () => {
-  expect(
-    selectableBurstCommand({ ...ARMDOZER_STATE, enableBurst: false }),
-  ).toEqual([]);
+  expect(selectableBurstCommand({ ...ARMDOZER_STATE, enableBurst: false })).toEqual([]);
 });

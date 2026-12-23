@@ -19,9 +19,7 @@ test("BatteryEnhancementSkillはパースできる", () => {
 test("文字からJSONパースしたオブジェクトでも、正しくパースできる", () => {
   const str = JSON.stringify(batteryEnhancementSkill);
   const data = JSON.parse(str);
-  expect(BatteryEnhancementSkillSchema.parse(data)).toEqual(
-    batteryEnhancementSkill,
-  );
+  expect(BatteryEnhancementSkillSchema.parse(data)).toEqual(batteryEnhancementSkill);
 });
 
 test("BatteryEnhancementSkill以外は例外を投げる", () => {

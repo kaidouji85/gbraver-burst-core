@@ -13,10 +13,7 @@ import { TurnChange } from "./turn-change";
  * @param battery 回復後のバッテリー
  * @returns 更新結果
  */
-const updateNextActivePlayer = (
-  player: PlayerState,
-  battery: number,
-): PlayerState => ({
+const updateNextActivePlayer = (player: PlayerState, battery: number): PlayerState => ({
   ...player,
   armdozer: {
     ...player.armdozer,
@@ -40,12 +37,9 @@ export function turnChange(lastState: GameState): GameStateX<TurnChange> {
     throw new Error("not found next active player");
   }
 
-  const { recoverBattery, battery } =
-    recoverBatteryOnTurnStart(nextActivePlayer);
+  const { recoverBattery, battery } = recoverBatteryOnTurnStart(nextActivePlayer);
   const updatedPlayers = players.map((p) =>
-    p.playerId === nextActivePlayer.playerId
-      ? updateNextActivePlayer(p, battery)
-      : p,
+    p.playerId === nextActivePlayer.playerId ? updateNextActivePlayer(p, battery) : p,
   );
   return {
     ...lastState,

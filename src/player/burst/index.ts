@@ -1,10 +1,7 @@
 import { z } from "zod";
 
 import { BatteryDrain, BatteryDrainSchema } from "./battery-drain";
-import {
-  BatteryLimitBreak,
-  BatteryLimitBreakSchema,
-} from "./battery-limit-break";
+import { BatteryLimitBreak, BatteryLimitBreakSchema } from "./battery-limit-break";
 import { BuffPower, BuffPowerSchema } from "./buff-power";
 import { ContinuousAttack, ContinuousAttackSchema } from "./continuous-attack";
 import { EffectClear, EffectClearSchema } from "./effect-clear";

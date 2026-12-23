@@ -10,10 +10,7 @@ import { BurstInvokeResult } from "./burst-invoke-result";
  * @param burst バースト情報
  * @returns バースト発動後のステート
  */
-const updateInvoker = (
-  invoker: PlayerState,
-  burst: EffectClear,
-): PlayerState => ({
+const updateInvoker = (invoker: PlayerState, burst: EffectClear): PlayerState => ({
   ...invoker,
   armdozer: {
     ...invoker.armdozer,
@@ -39,9 +36,7 @@ const updateOther = (other: PlayerState): PlayerState => ({
  * @param params バースト発動情報
  * @returns バースト発動結果
  */
-export function effectClear(
-  params: BurstInvokeParams<EffectClear>,
-): BurstInvokeResult {
+export function effectClear(params: BurstInvokeParams<EffectClear>): BurstInvokeResult {
   const { invoker, other, burst } = params;
   return {
     invoker: updateInvoker(invoker, burst),

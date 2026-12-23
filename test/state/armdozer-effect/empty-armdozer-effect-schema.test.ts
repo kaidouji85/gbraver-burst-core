@@ -13,9 +13,7 @@ const emptyArmdozerEffect: EmptyArmdozerEffect = {
 };
 
 test("EmptyArmdozerEffectはパースできる", () => {
-  expect(EmptyArmdozerEffectSchema.parse(emptyArmdozerEffect)).toEqual(
-    emptyArmdozerEffect,
-  );
+  expect(EmptyArmdozerEffectSchema.parse(emptyArmdozerEffect)).toEqual(emptyArmdozerEffect);
 });
 
 test("文字からJSONパースしたオブジェクトでも、正しくパースできる", () => {

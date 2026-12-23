@@ -1,7 +1,4 @@
-import {
-  EffectClear,
-  EffectClearSchema,
-} from "../../../src/player/burst/effect-clear";
+import { EffectClear, EffectClearSchema } from "../../../src/player/burst/effect-clear";
 
 /** EffectClear */
 const effectClear: EffectClear = {

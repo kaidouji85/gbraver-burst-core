@@ -1,7 +1,4 @@
-import {
-  EffectPeriod,
-  EffectPeriodSchema,
-} from "../../../src/state/armdozer-effect/effect-period";
+import { EffectPeriod, EffectPeriodSchema } from "../../../src/state/armdozer-effect/effect-period";
 
 /** 有効なEffectPeriod */
 const effectPeriods: EffectPeriod[] = [

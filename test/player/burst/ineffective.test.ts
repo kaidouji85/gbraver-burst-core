@@ -1,7 +1,4 @@
-import {
-  Ineffective,
-  IneffectiveSchema,
-} from "../../../src/player/burst/ineffective";
+import { Ineffective, IneffectiveSchema } from "../../../src/player/burst/ineffective";
 
 /** Ineffective */
 const ineffective: Ineffective = {

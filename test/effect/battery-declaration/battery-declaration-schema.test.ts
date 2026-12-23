@@ -2,9 +2,7 @@ import { BatteryDeclarationSchema } from "../../../src/effect/battery-declaratio
 import { validBatteryDeclaration } from "./valid-battery-declaration";
 
 test("BatteryDeclarationはパースできる", () => {
-  expect(BatteryDeclarationSchema.parse(validBatteryDeclaration)).toEqual(
-    validBatteryDeclaration,
-  );
+  expect(BatteryDeclarationSchema.parse(validBatteryDeclaration)).toEqual(validBatteryDeclaration);
 });
 
 test("文字からJSONパースしたオブジェクトでも、正しくパースできる", () => {

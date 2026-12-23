@@ -1,9 +1,6 @@
 import * as z from "zod";
 
-import {
-  BurstRecoverBattery,
-  BurstRecoverBatterySchema,
-} from "./burst-recover-battery";
+import { BurstRecoverBattery, BurstRecoverBatterySchema } from "./burst-recover-battery";
 
 /** バッテリードレイン */
 export type BatteryDrain = BurstRecoverBattery &
