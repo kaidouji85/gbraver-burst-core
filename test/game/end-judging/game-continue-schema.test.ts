@@ -1,7 +1,4 @@
-import {
-  GameContinue,
-  GameContinueSchema,
-} from "../../../src/game/end-judging/game-end-judging";
+import { GameContinue, GameContinueSchema } from "../../../src/game/end-judging/game-end-judging";
 
 /** 有効なGameContinue */
 const gameContinue: GameContinue = {

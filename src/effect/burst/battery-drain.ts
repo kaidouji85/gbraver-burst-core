@@ -10,10 +10,7 @@ import { BurstInvokeResult } from "./burst-invoke-result";
  * @param burst バースト情報
  * @returns バースト発動後のステート
  */
-const updateInvoker = (
-  invoker: PlayerState,
-  burst: BatteryDrain,
-): PlayerState => ({
+const updateInvoker = (invoker: PlayerState, burst: BatteryDrain): PlayerState => ({
   ...invoker,
   armdozer: {
     ...invoker.armdozer,
@@ -50,9 +47,7 @@ const updateOther = (other: PlayerState, burst: BatteryDrain): PlayerState => ({
  * @param params バースト発動情報
  * @returns バースト発動結果
  */
-export function batteryDrain(
-  params: BurstInvokeParams<BatteryDrain>,
-): BurstInvokeResult {
+export function batteryDrain(params: BurstInvokeParams<BatteryDrain>): BurstInvokeResult {
   const { invoker, other, burst } = params;
   return {
     invoker: updateInvoker(invoker, burst),

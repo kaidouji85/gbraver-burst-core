@@ -12,9 +12,7 @@ const batteryRecoverSkip: BatteryRecoverSkip = {
 };
 
 test("BatteryRecoverSkipはパースできる", () => {
-  expect(BatteryRecoverSkipSchema.parse(batteryRecoverSkip)).toEqual(
-    batteryRecoverSkip,
-  );
+  expect(BatteryRecoverSkipSchema.parse(batteryRecoverSkip)).toEqual(batteryRecoverSkip);
 });
 
 test("文字からJSONパースしたオブジェクトでも、正しくパースできる", () => {

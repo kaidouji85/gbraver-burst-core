@@ -1,9 +1,6 @@
 import { z } from "zod";
 
-import {
-  BurstRecoverBattery,
-  BurstRecoverBatterySchema,
-} from "./burst-recover-battery";
+import { BurstRecoverBattery, BurstRecoverBatterySchema } from "./burst-recover-battery";
 
 /** 電撃バリア */
 export type LightningBarrier = BurstRecoverBattery &

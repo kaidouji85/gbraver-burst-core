@@ -7,9 +7,7 @@ import {
 const reflectDamageEffect: ReflectDamageEffect = "Lightning";
 
 test("ReflectDamageEffectSchemaでパースできる", () => {
-  expect(ReflectDamageEffectSchema.parse(reflectDamageEffect)).toEqual(
-    reflectDamageEffect,
-  );
+  expect(ReflectDamageEffectSchema.parse(reflectDamageEffect)).toEqual(reflectDamageEffect);
 });
 
 test("文字からJSONパースしたオブジェクトでも、正しくパースできる", () => {

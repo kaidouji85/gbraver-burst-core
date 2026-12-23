@@ -16,15 +16,9 @@ export function effectActivationFlow(
   lastState: GameState,
   commands: [PlayerCommand, PlayerCommand],
 ): GameState[] {
-  const attacker = lastState.players.find(
-    (v) => v.playerId === lastState.activePlayerId,
-  );
-  const attackerCommand = commands.find(
-    (v) => v.playerId === lastState.activePlayerId,
-  );
-  const defenderCommand = commands.find(
-    (v) => v.playerId !== lastState.activePlayerId,
-  );
+  const attacker = lastState.players.find((v) => v.playerId === lastState.activePlayerId);
+  const attackerCommand = commands.find((v) => v.playerId === lastState.activePlayerId);
+  const defenderCommand = commands.find((v) => v.playerId !== lastState.activePlayerId);
   if (!attacker || !attackerCommand || !defenderCommand) {
     throw new Error("invalid state history or commands");
   }

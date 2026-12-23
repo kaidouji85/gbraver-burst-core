@@ -1,7 +1,4 @@
-import {
-  GameEndResult,
-  GameEndResultSchema,
-} from "../../../src/effect/game-end/game-end";
+import { GameEndResult, GameEndResultSchema } from "../../../src/effect/game-end/game-end";
 
 /** 有効なGameEndResult */
 const gameEndResults: GameEndResult[] = [

@@ -1,7 +1,4 @@
-import {
-  BuffPower,
-  BuffPowerSchema,
-} from "../../../src/player/burst/buff-power";
+import { BuffPower, BuffPowerSchema } from "../../../src/player/burst/buff-power";
 
 /** 有効なBuffPower */
 const buffPower: BuffPower = {

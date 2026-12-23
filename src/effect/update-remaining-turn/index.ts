@@ -1,12 +1,7 @@
 import type { GameState, GameStateX } from "../../state/game-state";
-import {
-  isRemainArmdozerEffect,
-  updateArmdozerEffect,
-} from "./armdozer-effect";
-import type {
-  EndArmdozerEffect,
-  UpdateRemainingTurn,
-} from "./update-remaining-turn";
+import type { EndArmdozerEffect, UpdateRemainingTurn } from "./update-remaining-turn";
+
+import { isRemainArmdozerEffect, updateArmdozerEffect } from "./armdozer-effect";
 
 /**
  * 効果継続ターン数を更新する
@@ -14,9 +9,7 @@ import type {
  * @param lastState 最新状態
  * @returns 更新結果
  */
-export function updateRemainingTurn(
-  lastState: GameState,
-): GameStateX<UpdateRemainingTurn> {
+export function updateRemainingTurn(lastState: GameState): GameStateX<UpdateRemainingTurn> {
   const updatePlayers = lastState.players.map((v) => ({
     ...v,
     armdozer: {

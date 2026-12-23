@@ -5,8 +5,6 @@ import { ArmdozerEffect } from "../state/armdozer-effect";
  * @param effects 効果削除対象のアームドーザ効果コレクション
  * @returns 更新結果
  */
-export function removeTurnStartBatteryCorrect(
-  effects: ArmdozerEffect[],
-): ArmdozerEffect[] {
+export function removeTurnStartBatteryCorrect(effects: ArmdozerEffect[]): ArmdozerEffect[] {
   return effects.filter((v) => v.type !== "TurnStartBatteryCorrect");
 }

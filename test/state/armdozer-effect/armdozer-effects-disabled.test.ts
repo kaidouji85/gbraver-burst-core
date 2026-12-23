@@ -13,17 +13,15 @@ const armdozerEffectsDisabledTest: ArmdozerEffectsDisabled = {
 };
 
 test("ArmdozerEffectsDisabledはパースできる", () => {
-  expect(
-    ArmdozerEffectsDisabledSchema.parse(armdozerEffectsDisabledTest),
-  ).toEqual(armdozerEffectsDisabledTest);
+  expect(ArmdozerEffectsDisabledSchema.parse(armdozerEffectsDisabledTest)).toEqual(
+    armdozerEffectsDisabledTest,
+  );
 });
 
 test("文字からJSONパースしたオブジェクトでも、正しくパースできる", () => {
   const str = JSON.stringify(armdozerEffectsDisabledTest);
   const data = JSON.parse(str);
-  expect(ArmdozerEffectsDisabledSchema.parse(data)).toEqual(
-    armdozerEffectsDisabledTest,
-  );
+  expect(ArmdozerEffectsDisabledSchema.parse(data)).toEqual(armdozerEffectsDisabledTest);
 });
 
 test("CorrectPower以外はパースできない", () => {

@@ -8,9 +8,7 @@ import { BattleResult } from "../result/battle-result";
  * @returns 更新後の防御側HP
  */
 const updateDefenderHP = (result: BattleResult, hp: number) =>
-  result.name === "NormalHit" ||
-  result.name === "Guard" ||
-  result.name === "CriticalHit"
+  result.name === "NormalHit" || result.name === "Guard" || result.name === "CriticalHit"
     ? hp - result.damage
     : hp;
 
@@ -20,10 +18,7 @@ const updateDefenderHP = (result: BattleResult, hp: number) =>
  * @param defender 更新前の防御側ステータス
  * @returns 更新された防御側ステータス
  */
-export const updateDefender = (
-  result: BattleResult,
-  defender: PlayerState,
-): PlayerState => ({
+export const updateDefender = (result: BattleResult, defender: PlayerState): PlayerState => ({
   ...defender,
   armdozer: {
     ...defender.armdozer,

@@ -10,10 +10,7 @@ import { PlayerCommand } from "../../command/player-command";
  * @param command コマンド
  * @returns 更新結果
  */
-export function activateEffectOrNot(
-  state: GameState,
-  command: PlayerCommand,
-): GameState | null {
+export function activateEffectOrNot(state: GameState, command: PlayerCommand): GameState | null {
   switch (command.command.type) {
     case "BURST_COMMAND":
       return burst(state, command.playerId);

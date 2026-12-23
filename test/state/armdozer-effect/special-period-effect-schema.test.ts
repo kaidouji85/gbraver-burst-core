@@ -9,9 +9,7 @@ const specialPeriodEffect: SpecialPeriodEffect = {
 };
 
 test("SpecialPeriodはパースできる", () => {
-  expect(SpecialPeriodEffectSchema.parse(specialPeriodEffect)).toEqual(
-    specialPeriodEffect,
-  );
+  expect(SpecialPeriodEffectSchema.parse(specialPeriodEffect)).toEqual(specialPeriodEffect);
 });
 
 test("文字からJSONパースしたオブジェクトでも、正しくパースできる", () => {

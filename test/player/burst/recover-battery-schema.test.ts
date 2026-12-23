@@ -1,7 +1,4 @@
-import {
-  RecoverBattery,
-  RecoverBatterySchema,
-} from "../../../src/player/burst/recover-battery";
+import { RecoverBattery, RecoverBatterySchema } from "../../../src/player/burst/recover-battery";
 
 /** 有効なRecoverBattery */
 const recoverBattery: RecoverBattery = {

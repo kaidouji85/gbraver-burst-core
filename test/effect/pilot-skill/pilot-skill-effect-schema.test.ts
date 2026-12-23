@@ -2,9 +2,7 @@ import { PilotSkillEffectSchema } from "../../../src/effect/pilot-skill/pilot-sk
 import { validPilotSkillEffect } from "./valid-pilot-skill-effect";
 
 test("PilotSkillEffectはパースできる", () => {
-  expect(PilotSkillEffectSchema.parse(validPilotSkillEffect)).toEqual(
-    validPilotSkillEffect,
-  );
+  expect(PilotSkillEffectSchema.parse(validPilotSkillEffect)).toEqual(validPilotSkillEffect);
 });
 
 test("文字からJSONパースしたオブジェクトでも、正しくパースできる", () => {

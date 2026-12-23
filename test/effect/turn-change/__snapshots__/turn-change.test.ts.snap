@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`BatteryRecoverSkipがある場合は、バッテリー回復しない: battery-recover-skip 1`] = `
+exports[`BatteryRecoverSkipがある場合は、バッテリー回復しない > battery-recover-skip 1`] = `
 {
   "activePlayerId": "defender",
   "effect": {
@@ -73,7 +73,7 @@ exports[`BatteryRecoverSkipがある場合は、バッテリー回復しない: 
 }
 `;
 
-exports[`TurnStartBatteryCorrectがある場合、回復量が補正される: turn-start-battery-correct 1`] = `
+exports[`TurnStartBatteryCorrectがある場合、回復量が補正される > turn-start-battery-correct 1`] = `
 {
   "activePlayerId": "defender",
   "effect": {
@@ -146,7 +146,7 @@ exports[`TurnStartBatteryCorrectがある場合、回復量が補正される: t
 }
 `;
 
-exports[`ターン交代が正しく処理できる: has-no-effects 1`] = `
+exports[`ターン交代が正しく処理できる > has-no-effects 1`] = `
 {
   "activePlayerId": "defender",
   "effect": {

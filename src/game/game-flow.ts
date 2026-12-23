@@ -17,10 +17,7 @@ export const startGameFlow = (
   lastState: GameState,
   addStateHistoryFunctions: AddStateHistory[],
 ): GameState[] =>
-  addStateHistoryFunctions.reduce(
-    (stateHistory: GameState[], fn: AddStateHistory) => {
-      const state = stateHistory.at(-1) ?? lastState;
-      return [...stateHistory, ...fn(state)];
-    },
-    [],
-  );
+  addStateHistoryFunctions.reduce((stateHistory: GameState[], fn: AddStateHistory) => {
+    const state = stateHistory.at(-1) ?? lastState;
+    return [...stateHistory, ...fn(state)];
+  }, []);

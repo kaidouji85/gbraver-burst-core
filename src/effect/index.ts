@@ -7,14 +7,8 @@ import {
 import { Battle, BattleSchema } from "./battle/battle";
 import { BurstEffect, BurstEffectSchema } from "./burst/burst-effect";
 import { GameEnd, GameEndSchema } from "./game-end/game-end";
-import {
-  InputCommand,
-  InputCommandSchema,
-} from "./input-command/input-command";
-import {
-  PilotSkillEffect,
-  PilotSkillEffectSchema,
-} from "./pilot-skill/pilot-skill-effect";
+import { InputCommand, InputCommandSchema } from "./input-command/input-command";
+import { PilotSkillEffect, PilotSkillEffectSchema } from "./pilot-skill/pilot-skill-effect";
 import { Reflect, ReflectSchema } from "./reflect/reflect";
 import { RightItself, RightItselfSchema } from "./right-itself/right-itself";
 import { StartGame, StartGameSchema } from "./start-game/start-game";

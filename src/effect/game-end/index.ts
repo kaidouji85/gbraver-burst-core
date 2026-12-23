@@ -8,10 +8,7 @@ import type { GameEnd, GameEndResult } from "./game-end";
  * @param result ゲーム終了結果
  * @returns 更新結果
  */
-export function gameEnd(
-  lastState: GameState,
-  result: GameEndResult,
-): GameStateX<GameEnd> {
+export function gameEnd(lastState: GameState, result: GameEndResult): GameStateX<GameEnd> {
   return {
     ...lastState,
     effect: {

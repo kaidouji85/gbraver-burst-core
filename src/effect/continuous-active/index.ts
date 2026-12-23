@@ -15,9 +15,7 @@ import { removeContinuousActive } from "./remove-continuous-active";
 export function canContinuousActive(state: GameState): boolean {
   const { activePlayerId, players } = state;
   const activePlayer = players.find((p) => p.playerId === activePlayerId);
-  return activePlayer
-    ? hasContinuousActive(activePlayer.armdozer.effects)
-    : false;
+  return activePlayer ? hasContinuousActive(activePlayer.armdozer.effects) : false;
 }
 
 /**

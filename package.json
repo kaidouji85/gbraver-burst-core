@@ -1,31 +1,26 @@
 {
   "name": "gbraver-burst-core",
   "description": "braver burst core",
-  "version": "1.48.0",
+  "version": "2.0.0",
   "author": "y.takeuchi",
   "bugs": {
     "url": "https://github.com/kaidouji85/gbraver-burst-core/issues",
     "email": "kaidouji85@gmail.com"
   },
   "dependencies": {
-    "ramda": "^0.32.0"
+    "ramda": "^0.33.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@types/jest": "^30.0.0",
     "@types/ramda": "^0.32.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "cross-env": "^10.1.0",
     "dependency-cruiser": "^18.9.1",
-    "eslint": "^10.16.0",
-    "eslint-plugin-jest": "^29.17.4",
-    "eslint-plugin-simple-import-sort": "^14.0.0",
-    "jest": "^30.5.2",
     "npm-run-all": "^4.1.5",
-    "prettier": "3.10.2",
-    "rimraf": "^6.1.4",
-    "ts-jest": "^29.4.15",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "rimraf": "^6.1.6",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
   "engines": {
@@ -50,16 +45,16 @@
   "scripts": {
     "build": "run-s clean transpile",
     "clean": "rimraf lib",
-    "code-format": "prettier --write .",
-    "code-format-check": "prettier --check .",
-    "coverage": "jest --coverage",
+    "code-format": "oxfmt --write .",
+    "code-format-check": "oxfmt --check .",
+    "coverage": "vitest run --coverage",
     "dependency-check": "run-s dependency-check:*",
     "dependency-check:src": "depcruise src",
     "dependency-check:test": "depcruise test",
-    "lint": "eslint .",
-    "lint-fix": "eslint --fix .",
+    "lint": "oxlint .",
+    "lint-fix": "oxlint --fix .",
     "prepublishOnly": "run-s clean lint dependency-check test build",
-    "test": "jest",
+    "test": "vitest run",
     "transpile": "tsc -d --outDir lib",
     "type-check": "run-s type-check:*",
     "type-check:src": "tsc --noEmit",

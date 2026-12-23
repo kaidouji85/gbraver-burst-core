@@ -57,10 +57,7 @@ test("等しいパイロットスキルコマンドと判定できる", () => {
 });
 
 test("コマンド種別がことなると別コマンドだと判定できる", () => {
-  const commands: Command[] = [
-    { type: "BATTERY_COMMAND", battery: 3 },
-    { type: "BURST_COMMAND" },
-  ];
+  const commands: Command[] = [{ type: "BATTERY_COMMAND", battery: 3 }, { type: "BURST_COMMAND" }];
   commands.forEach((command) => {
     expect(
       isCommandEqual(

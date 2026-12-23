@@ -12,10 +12,7 @@ import { GameState } from "../../../state/game-state";
  * @param attackerId 攻撃側のプレイヤーID
  * @returns 更新結果
  */
-export function reflectFlow(
-  lastState: GameState,
-  attackerId: PlayerId,
-): GameState[] {
+export function reflectFlow(lastState: GameState, attackerId: PlayerId): GameState[] {
   const defender = lastState.players.find((v) => v.playerId !== attackerId);
   if (!defender) {
     throw new Error("not found defender");
@@ -24,11 +21,8 @@ export function reflectFlow(
   const reflectParams = defender.armdozer.effects
     .filter((v) => v.type === "TryReflect")
     .map((v) => toReflectParam(v));
-  return reflectParams.reduce(
-    (stateHistory: GameState[], reflectParam: ReflectParam) => {
-      const state = stateHistory.at(-1) ?? lastState;
-      return [...stateHistory, reflect(state, attackerId, reflectParam)];
-    },
-    [],
-  );
+  return reflectParams.reduce((stateHistory: GameState[], reflectParam: ReflectParam) => {
+    const state = stateHistory.at(-1) ?? lastState;
+    return [...stateHistory, reflect(state, attackerId, reflectParam)];
+  }, []);
 }

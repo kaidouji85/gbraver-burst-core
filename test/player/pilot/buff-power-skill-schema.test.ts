@@ -1,7 +1,4 @@
-import {
-  BuffPowerSkill,
-  BuffPowerSkillSchema,
-} from "../../../src/player/pilot/buff-power-skill";
+import { BuffPowerSkill, BuffPowerSkillSchema } from "../../../src/player/pilot/buff-power-skill";
 
 /** 有効なBuffPowerSkill */
 const buffPowerSkill: BuffPowerSkill = {

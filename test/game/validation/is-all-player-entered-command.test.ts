@@ -21,20 +21,14 @@ const player2Command: PlayerCommand = {
 
 test("全プレイヤーがコマンド入力したことを正しく検知できる", () => {
   const players: [Player, Player] = [player1, player2];
-  const commands: [PlayerCommand, PlayerCommand] = [
-    player1Command,
-    player2Command,
-  ];
+  const commands: [PlayerCommand, PlayerCommand] = [player1Command, player2Command];
   const result = isAllPlayerEnteredCommand(players, commands);
   expect(result).toBe(true);
 });
 
 test("1人のプレイヤーしかコマンド入力していない場合、全プレイヤー入力でないと判定する", () => {
   const players: [Player, Player] = [player1, player2];
-  const commands: [PlayerCommand, PlayerCommand] = [
-    player1Command,
-    player1Command,
-  ];
+  const commands: [PlayerCommand, PlayerCommand] = [player1Command, player1Command];
   const result = isAllPlayerEnteredCommand(players, commands);
   expect(result).toBe(false);
 });

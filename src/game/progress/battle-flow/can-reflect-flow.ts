@@ -25,8 +25,5 @@ export function canReflectFlow(options: Options) {
     throw new Error("not found defender");
   }
 
-  return (
-    !hasArmdozerEffectsDisabled(defender.armdozer.effects) &&
-    isAttackHit(effect.result)
-  );
+  return !hasArmdozerEffectsDisabled(defender.armdozer.effects) && isAttackHit(effect.result);
 }

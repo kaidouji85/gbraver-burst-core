@@ -44,8 +44,6 @@ test.each([
 ])(
   "二人のプレイヤーで機動力が等しい場合、ランダム値から先行プレイヤーを決定する(random=$random)",
   ({ random, expected }) => {
-    expect(getFirstTurnPlayer(sameSpeedPlayer1, sameSpeedPlayer2, random)).toBe(
-      expected,
-    );
+    expect(getFirstTurnPlayer(sameSpeedPlayer1, sameSpeedPlayer2, random)).toBe(expected);
   },
 );

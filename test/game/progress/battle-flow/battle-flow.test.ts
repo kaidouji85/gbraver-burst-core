@@ -216,12 +216,7 @@ test("防御側に効果無視が適用されている場合、すべての防�
     playerId: "defender",
     hp: 3000,
     battery: 5,
-    effects: [
-      armdozerEffectsDisabled,
-      batteryCorrection,
-      tryReflect,
-      damageHalved,
-    ],
+    effects: [armdozerEffectsDisabled, batteryCorrection, tryReflect, damageHalved],
   });
   const lastState = createLastState({ attacker, defender });
   expect(
@@ -243,12 +238,7 @@ test("互いに効果無視が適用されている場合、すべての効果�
     playerId: "defender",
     hp: 3000,
     battery: 5,
-    effects: [
-      armdozerEffectsDisabled,
-      batteryCorrection,
-      tryReflect,
-      damageHalved,
-    ],
+    effects: [armdozerEffectsDisabled, batteryCorrection, tryReflect, damageHalved],
   });
   const lastState = createLastState({ attacker, defender });
   expect(

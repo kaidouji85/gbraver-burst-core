@@ -1,7 +1,4 @@
-import {
-  ReflectParam,
-  ReflectParamSchema,
-} from "../../../src/effect/reflect/reflect";
+import { ReflectParam, ReflectParamSchema } from "../../../src/effect/reflect/reflect";
 
 /** 有効なReflectParam */
 const reflectParam: ReflectParam = {

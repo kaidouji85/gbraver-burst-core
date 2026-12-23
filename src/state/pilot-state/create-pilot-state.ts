@@ -1,5 +1,5 @@
-import { Pilot } from "../../player/pilot";
 import { PilotState } from ".";
+import { Pilot } from "../../player/pilot";
 
 /**
  * パイロットステートを生成する

@@ -15,9 +15,7 @@ import { recoverBattery } from "./recover-battery";
  * @param params バースト発動情報
  * @returns バースト発動結果
  */
-export function invokeBurst(
-  params: BurstInvokeParams<Burst>,
-): BurstInvokeResult {
+export function invokeBurst(params: BurstInvokeParams<Burst>): BurstInvokeResult {
   const { burst } = params;
   switch (burst.type) {
     case "RecoverBattery":

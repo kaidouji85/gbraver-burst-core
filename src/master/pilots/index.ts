@@ -1,4 +1,5 @@
 import type { Pilot } from "../../player/pilot";
+
 import { Gai } from "./gai";
 import { Raito } from "./raito";
 import { Shinya } from "./shinya";

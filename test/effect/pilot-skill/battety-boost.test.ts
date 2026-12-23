@@ -25,10 +25,7 @@ const invoker: PlayerState = {
     ...EMPTY_ARMDOZER_STATE,
     battery: 0,
     maxBattery: 8,
-    effects: [
-      effectOtherThanBatteryRecoverSkip,
-      effectOtherThanBatteryRecoverSkip,
-    ],
+    effects: [effectOtherThanBatteryRecoverSkip, effectOtherThanBatteryRecoverSkip],
   },
   pilot: {
     ...EMPTY_PILOT_STATE,

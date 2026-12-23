@@ -6,9 +6,5 @@ import { BattleResult } from "./battle-result";
  * @returns 判定結果、trueで攻撃がヒットした
  */
 export function isAttackHit(result: BattleResult): boolean {
-  return (
-    result.name === "NormalHit" ||
-    result.name === "Guard" ||
-    result.name === "CriticalHit"
-  );
+  return result.name === "NormalHit" || result.name === "Guard" || result.name === "CriticalHit";
 }

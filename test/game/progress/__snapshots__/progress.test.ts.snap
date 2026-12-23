@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`それ以外の場合は効果適用フローを進める: effect-activation-flow 1`] = `
+exports[`それ以外の場合は効果適用フローを進める > effect-activation-flow 1`] = `
 [
   {
     "activePlayerId": "attacker",
@@ -312,7 +312,7 @@ exports[`それ以外の場合は効果適用フローを進める: effect-activ
 ]
 `;
 
-exports[`両方のプレイヤーがバッテリーコマンドを出した場合は戦闘フローを進める: battle-flow 1`] = `
+exports[`両方のプレイヤーがバッテリーコマンドを出した場合は戦闘フローを進める > battle-flow 1`] = `
 [
   {
     "activePlayerId": "attacker",

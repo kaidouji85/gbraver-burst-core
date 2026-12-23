@@ -1,8 +1,5 @@
 import { EMPTY_PLAYER_STATE } from "../../../src/empty/player";
-import {
-  PlayerState,
-  PlayerStateSchema,
-} from "../../../src/state/player-state";
+import { PlayerState, PlayerStateSchema } from "../../../src/state/player-state";
 
 /** 有効なPlayerState */
 const playerState: PlayerState = EMPTY_PLAYER_STATE;

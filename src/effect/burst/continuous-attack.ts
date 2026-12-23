@@ -10,10 +10,7 @@ import { BurstInvokeResult } from "./burst-invoke-result";
  * @param burst バースト情報
  * @returns バースト発動後のステート
  */
-const updateInvoker = (
-  invoker: PlayerState,
-  burst: ContinuousAttack,
-): PlayerState => ({
+const updateInvoker = (invoker: PlayerState, burst: ContinuousAttack): PlayerState => ({
   ...invoker,
   armdozer: {
     ...invoker.armdozer,
@@ -35,9 +32,7 @@ const updateInvoker = (
  * @param params バースト発動情報
  * @returns バースト発動結果
  */
-export function continuousAttack(
-  params: BurstInvokeParams<ContinuousAttack>,
-): BurstInvokeResult {
+export function continuousAttack(params: BurstInvokeParams<ContinuousAttack>): BurstInvokeResult {
   const { invoker, other, burst } = params;
   return {
     invoker: updateInvoker(invoker, burst),

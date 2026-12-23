@@ -48,12 +48,7 @@ test("攻撃補正合計がマイナスの場合でも、攻撃補正半減効�
 });
 
 test("アームドーザ効果無効が含まれる場合、補正値は0となる", () => {
-  const effects = [
-    plusCorrect,
-    minusCorrect,
-    halveCorrect,
-    armdozerEffectsDisabled,
-  ];
+  const effects = [plusCorrect, minusCorrect, halveCorrect, armdozerEffectsDisabled];
   const result = correctPower(effects);
   expect(result).toBe(0);
 });

@@ -10,10 +10,7 @@ import { invokeBurst } from "./invoke-burst";
  * @param burstPlayerId バーストするプレイヤーID
  * @returns バースト結果、実行不可能な場合はnullを返す
  */
-export function burst(
-  lastState: GameState,
-  burstPlayerId: PlayerId,
-): GameStateX<BurstEffect> {
+export function burst(lastState: GameState, burstPlayerId: PlayerId): GameStateX<BurstEffect> {
   const invoker = lastState.players.find((v) => v.playerId === burstPlayerId);
   const other = lastState.players.find((v) => v.playerId !== burstPlayerId);
   if (!invoker || !other) {

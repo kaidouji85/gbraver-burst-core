@@ -9,10 +9,7 @@ import { PilotSkillInvokeResult } from "./pilot-skill-invoke-result";
  * @param skill パイロットスキル情報
  * @returns パイロットスキル発動後のステート
  */
-const updateInvoker = (
-  invoker: PlayerState,
-  skill: BuffPowerSkill,
-): PlayerState => ({
+const updateInvoker = (invoker: PlayerState, skill: BuffPowerSkill): PlayerState => ({
   ...invoker,
   armdozer: {
     ...invoker.armdozer,
@@ -35,9 +32,7 @@ const updateInvoker = (
  * @param params パイロットスキル発動情報
  * @returns パイロットスキル発動結果
  */
-export function buffPower(
-  params: PilotSkillInvokeParams<BuffPowerSkill>,
-): PilotSkillInvokeResult {
+export function buffPower(params: PilotSkillInvokeParams<BuffPowerSkill>): PilotSkillInvokeResult {
   const { invoker, other, skill } = params;
   return {
     invoker: updateInvoker(invoker, skill),
