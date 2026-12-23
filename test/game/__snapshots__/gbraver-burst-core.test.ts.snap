@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`初期状態を正しく作ることができる: initial-state 1`] = `
+exports[`初期状態を正しく作ることができる > initial-state 1`] = `
 [
   {
     "activePlayerId": "player2",
@@ -215,7 +215,7 @@ exports[`初期状態を正しく作ることができる: initial-state 1`] = `
 ]
 `;
 
-exports[`正しくゲームを進めることができる: progress 1`] = `
+exports[`正しくゲームを進めることができる > progress 1`] = `
 [
   {
     "activePlayerId": "player2",

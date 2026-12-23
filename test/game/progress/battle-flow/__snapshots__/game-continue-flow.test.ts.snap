@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ゲーム継続フロー（アクティブプレイヤー継続）を正しく処理することができる: continuous-active 1`] = `
+exports[`ゲーム継続フロー（アクティブプレイヤー継続）を正しく処理することができる > continuous-active 1`] = `
 [
   {
     "activePlayerId": "player1",
@@ -285,7 +285,7 @@ exports[`ゲーム継続フロー（アクティブプレイヤー継続）を�
 ]
 `;
 
-exports[`ゲーム継続フロー（ターン交代）を正しく処理することができる: turn-change 1`] = `
+exports[`ゲーム継続フロー（ターン交代）を正しく処理することができる > turn-change 1`] = `
 [
   {
     "activePlayerId": "player2",

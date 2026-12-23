@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ダメージ反射が正しく適用される: single-reflect 1`] = `
+exports[`ダメージ反射が正しく適用される > single-reflect 1`] = `
 [
   {
     "activePlayerId": "attacker",
@@ -87,7 +87,7 @@ exports[`ダメージ反射が正しく適用される: single-reflect 1`] = `
 ]
 `;
 
-exports[`ダメージ反射の重ね掛けも正しく処理される: multi-reflect 1`] = `
+exports[`ダメージ反射の重ね掛けも正しく処理される > multi-reflect 1`] = `
 [
   {
     "activePlayerId": "attacker",

@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`攻撃側、防御側の両方で効果を発動し、攻撃側・防御側が最後に効果適用されるバーストの場合は、防御→攻撃の順で効果を適用する 1`] = `
 [
