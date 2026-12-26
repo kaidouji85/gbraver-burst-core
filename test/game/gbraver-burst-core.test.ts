@@ -1,4 +1,3 @@
-import { defaultDetermineFirstPlayer } from "../../src/effect/start-game/first-active-player";
 import { EMPTY_ARMDOZER } from "../../src/empty/armdozer";
 import { EMPTY_PILOT } from "../../src/empty/pilot";
 import { restoreGBraverBurst, startGBraverBurst } from "../../src/game";
@@ -39,32 +38,32 @@ const COMMAND2: PlayerCommand = {
 };
 
 test("初期状態を正しく作ることができる", () => {
-  const core = startGBraverBurst([PLAYER1, PLAYER2], defaultDetermineFirstPlayer);
+  const core = startGBraverBurst([PLAYER1, PLAYER2]);
   const result = core.stateHistory();
   expect(result).toMatchSnapshot("initial-state");
 });
 
 test("同じIDをもつプレイヤーでゲーム開始すると、例外が発生する", () => {
   expect(() => {
-    startGBraverBurst([PLAYER1, PLAYER1], defaultDetermineFirstPlayer);
+    startGBraverBurst([PLAYER1, PLAYER1]);
   }).toThrow();
 });
 
 test("プレイヤー情報が正しくセットされている", () => {
-  const core = startGBraverBurst([PLAYER1, PLAYER2], defaultDetermineFirstPlayer);
+  const core = startGBraverBurst([PLAYER1, PLAYER2]);
   const result = core.players();
   const expected = [PLAYER1, PLAYER2];
   expect(result).toEqual(expected);
 });
 
 test("正しくゲームを進めることができる", () => {
-  const core = startGBraverBurst([PLAYER1, PLAYER2], defaultDetermineFirstPlayer);
+  const core = startGBraverBurst([PLAYER1, PLAYER2]);
   const result = core.progress([COMMAND1, COMMAND2]);
   expect(result).toMatchSnapshot("progress");
 });
 
 test("ゲームに参加しているプレイヤーのコマンドが存在しない場合、例外が発生する", () => {
-  const core = startGBraverBurst([PLAYER1, PLAYER2], defaultDetermineFirstPlayer);
+  const core = startGBraverBurst([PLAYER1, PLAYER2]);
   expect(() => {
     core.progress([COMMAND1, { ...COMMAND2, playerId: "no-exist-player" }]);
   }).toThrow();
@@ -81,7 +80,7 @@ test("ステートヒストリーが空の場合にprogressを呼ぶと、例外
 });
 
 test("選択不可能なコマンドを入力すると、例外が発生する", () => {
-  const core = startGBraverBurst([PLAYER1, PLAYER2], defaultDetermineFirstPlayer);
+  const core = startGBraverBurst([PLAYER1, PLAYER2]);
   const player1BurstCommand: PlayerCommand = {
     playerId: PLAYER1.playerId,
     command: { type: "BURST_COMMAND" },
@@ -96,7 +95,7 @@ test("選択不可能なコマンドを入力すると、例外が発生する",
 });
 
 test("ゲームステート履歴が正しく更新される", () => {
-  const core = startGBraverBurst([PLAYER1, PLAYER2], defaultDetermineFirstPlayer);
+  const core = startGBraverBurst([PLAYER1, PLAYER2]);
   const initialState = core.stateHistory();
   const update = core.progress([COMMAND1, COMMAND2]);
   const result = core.stateHistory();
@@ -105,7 +104,7 @@ test("ゲームステート履歴が正しく更新される", () => {
 });
 
 test("ダンプ、リストアを正しく行うことができる", () => {
-  const core = startGBraverBurst([PLAYER1, PLAYER2], defaultDetermineFirstPlayer);
+  const core = startGBraverBurst([PLAYER1, PLAYER2]);
   core.progress([COMMAND1, COMMAND2]);
   const dump = core.dump();
   const str = JSON.stringify(dump);
