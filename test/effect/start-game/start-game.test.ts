@@ -2,7 +2,7 @@ import type { Player } from "../../../src/player/player";
 import type { GameState } from "../../../src/state/game-state";
 
 import { startGame } from "../../../src/effect/start-game";
-import { defaultDetermineFirstPlayer } from "../../../src/effect/start-game/determin-first-player";
+import { defaultDetermineFirstPlayer } from "../../../src/effect/start-game/first-active-player";
 import { EMPTY_ARMDOZER } from "../../../src/empty/armdozer";
 import { EMPTY_PILOT } from "../../../src/empty/pilot";
 

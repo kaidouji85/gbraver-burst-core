@@ -3,10 +3,8 @@ import type { GameState } from "../../state/game-state";
 
 import { inputCommandOnGameStart } from "../../effect/input-command";
 import { startGame } from "../../effect/start-game";
-import {
-  defaultDetermineFirstPlayer,
-  DetermineFirstPlayer,
-} from "../../effect/start-game/determin-first-player";
+import { defaultDetermineFirstPlayer } from "../../effect/start-game/first-active-player";
+import { DetermineFirstPlayer } from "../../effect/start-game/first-active-player";
 import { startGameFlow } from "../game-flow";
 
 /**

@@ -1,8 +1,8 @@
 import { Player } from "../../player/player";
 import { GameStateX } from "../../state/game-state";
 import { createPlayerState } from "../../state/player-state/create-player-state";
-import { DetermineFirstPlayer } from "./determin-first-player";
-import { getFasterPlayerId } from "./get-faster-player-id";
+import { DetermineFirstPlayer } from "./first-active-player";
+import { getFasterPlayerId } from "./first-active-player";
 import { StartGame } from "./start-game";
 
 /**

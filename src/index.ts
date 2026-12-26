@@ -51,7 +51,7 @@ export { RightItself, RightItselfSchema } from "./effect/right-itself/right-itse
 export {
   defaultDetermineFirstPlayer,
   DetermineFirstPlayer,
-} from "./effect/start-game/determin-first-player";
+} from "./effect/start-game/first-active-player";
 export { StartGame, StartGameSchema } from "./effect/start-game/start-game";
 export { recoverBatteryOnTurnStart } from "./effect/turn-change/recover-battery-on-turn-start";
 export { TurnChange, TurnChangeSchema } from "./effect/turn-change/turn-change";
