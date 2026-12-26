@@ -32,3 +32,16 @@ export type DetermineFirstPlayer = (playerId1: PlayerId, playerId2: PlayerId) =>
  */
 export const defaultDetermineFirstPlayer: DetermineFirstPlayer = (playerId1, playerId2) =>
   Math.random() < 0.5 ? playerId1 : playerId2;
+
+/**
+ * 先行プレイヤーのIDを取得する
+ * @param players ゲームに参加するプレイヤー
+ * @param determineFirstPlayer
+ * @returns
+ */
+export const getFirstActivePlayerId = (
+  players: [PlayerState, PlayerState],
+  determineFirstPlayer: DetermineFirstPlayer,
+): PlayerId =>
+  getFasterPlayerId(players[0], players[1]) ??
+  determineFirstPlayer(players[0].playerId, players[1].playerId);

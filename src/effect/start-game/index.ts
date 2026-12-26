@@ -1,8 +1,7 @@
 import { Player } from "../../player/player";
 import { GameStateX } from "../../state/game-state";
 import { createPlayerState } from "../../state/player-state/create-player-state";
-import { DetermineFirstPlayer } from "./first-active-player";
-import { getFasterPlayerId } from "./first-active-player";
+import { DetermineFirstPlayer, getFirstActivePlayerId } from "./first-active-player";
 import { StartGame } from "./start-game";
 
 /**
@@ -16,12 +15,12 @@ export function startGame(
   determineFirstPlayer: DetermineFirstPlayer,
 ): GameStateX<StartGame> {
   const playerStates = players.map((v) => createPlayerState(v));
-  const activePlayerId =
-    getFasterPlayerId(playerStates[0], playerStates[1]) ??
-    determineFirstPlayer(playerStates[0].playerId, playerStates[1].playerId);
   return {
     players: playerStates,
-    activePlayerId,
+    activePlayerId: getFirstActivePlayerId(
+      [playerStates[0], playerStates[1]],
+      determineFirstPlayer,
+    ),
     effect: { name: "StartGame" },
   };
 }
