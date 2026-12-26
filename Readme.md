@@ -38,6 +38,10 @@ npm audit --omit=dev
 fixpack
 ```
 
+## GitHub Actionsのセットアップ
+
+[ここ](https://docs.npmjs.com/trusted-publishers)を参考に、npmとGitHub ActionsをOIDC連携してください。
+
 ## License
 
 MIT
