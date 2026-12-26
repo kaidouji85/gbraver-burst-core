@@ -1,3 +1,4 @@
+import { DetermineFirstPlayer } from "../effect/start-game/first-active-player";
 import { Player } from "../player/player";
 import { GameState } from "../state/game-state";
 import { PlayerCommand } from "./command/player-command";
@@ -100,14 +101,18 @@ class GBraverBurstCoreImpl implements GBraverBurstCore {
 /**
  * Gブレイバーバーストを開始する
  * @param players プレイヤー情報
+ * @param determineFirstPlayer 同一機動時の先行プレイヤー決定関数
  * @returns Gブレイバーバースト
  */
-export function startGBraverBurst(players: [Player, Player]): GBraverBurstCore {
+export function startGBraverBurst(
+  players: [Player, Player],
+  determineFirstPlayer: DetermineFirstPlayer,
+): GBraverBurstCore {
   if (isDuplicatePlayers(players)) {
     throw new Error("duplicate players");
   }
 
-  const stateHistory = start(players);
+  const stateHistory = start(players, determineFirstPlayer);
   return new GBraverBurstCoreImpl(players, stateHistory);
 }
 
