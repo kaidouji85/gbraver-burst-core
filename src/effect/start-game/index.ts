@@ -18,7 +18,7 @@ const defaultGetFirstActivePlayer: GetFirstActivePlayerBySameSpeed = ([playerIdA
 /**
  * プレイヤー情報を受け取り、初期ゲームステートを生成する
  * @param players ゲーム参加プレイヤー
- * @param getFirstActivePlayer 機動が同じ場合に先行プレイヤーを決定する関数
+ * @param getFirstActivePlayerBySameSpeed 機動が同じ場合に先行プレイヤーを決定する関数
  * @returns 初期ゲームステート
  */
 export function startGame(
