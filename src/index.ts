@@ -48,7 +48,10 @@ export {
 } from "./effect/pilot-skill/pilot-skill-effect";
 export { Reflect, ReflectSchema } from "./effect/reflect/reflect";
 export { RightItself, RightItselfSchema } from "./effect/right-itself/right-itself";
-export { GetFirstActivePlayerBySameSpeed } from "./effect/start-game";
+export {
+  defaultDetermineFirstPlayer,
+  DetermineFirstPlayer,
+} from "./effect/start-game/determin-first-player";
 export { StartGame, StartGameSchema } from "./effect/start-game/start-game";
 export { recoverBatteryOnTurnStart } from "./effect/turn-change/recover-battery-on-turn-start";
 export { TurnChange, TurnChangeSchema } from "./effect/turn-change/turn-change";

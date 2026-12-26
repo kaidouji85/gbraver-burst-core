@@ -3,6 +3,10 @@ import type { GameState } from "../../state/game-state";
 
 import { inputCommandOnGameStart } from "../../effect/input-command";
 import { startGame } from "../../effect/start-game";
+import {
+  defaultDetermineFirstPlayer,
+  DetermineFirstPlayer,
+} from "../../effect/start-game/determin-first-player";
 import { startGameFlow } from "../game-flow";
 
 /**
@@ -10,8 +14,11 @@ import { startGameFlow } from "../game-flow";
  * @param players ゲーム参加プレイヤー
  * @returns ゲーム初期状態
  */
-export function start(players: [Player, Player]): GameState[] {
-  return startGameFlow(startGame(players), [
+export function start(
+  players: [Player, Player],
+  determineFirstPlayer: DetermineFirstPlayer = defaultDetermineFirstPlayer,
+): GameState[] {
+  return startGameFlow(startGame(players, determineFirstPlayer), [
     (state) => [state],
     (state) => [inputCommandOnGameStart(state)],
   ]);
