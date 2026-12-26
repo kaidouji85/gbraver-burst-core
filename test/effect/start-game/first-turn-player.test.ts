@@ -22,14 +22,14 @@ const fastPlayer = cratePlayer("fast-player", 3000);
 const slowPlayer = cratePlayer("slow-player", 1000);
 
 test.each([
-  { p1: fastPlayer, p2: slowPlayer, random: 0 },
-  { p1: fastPlayer, p2: slowPlayer, random: 0.5 },
-  { p1: slowPlayer, p2: fastPlayer, random: 0 },
-  { p1: slowPlayer, p2: fastPlayer, random: 0.5 },
+  { p1: fastPlayer, p2: slowPlayer, firstActivePlayerIdBySameSpeed: fastPlayer.playerId },
+  { p1: fastPlayer, p2: slowPlayer, firstActivePlayerIdBySameSpeed: slowPlayer.playerId },
+  { p1: slowPlayer, p2: fastPlayer, firstActivePlayerIdBySameSpeed: fastPlayer.playerId },
+  { p1: slowPlayer, p2: fastPlayer, firstActivePlayerIdBySameSpeed: slowPlayer.playerId },
 ])(
-  "二人のプレイヤーで機動力が異なる場合、ランダム値に関わらず機動力が高いプレイヤーの先行となる(players=[$p1.playerId, $p2.playerId], random=$random)",
-  ({ p1, p2, random }) => {
-    expect(getFirstTurnPlayer(p1, p2, random)).toBe("fast-player");
+  "二人のプレイヤーで機動力が異なる場合、ランダム値に関わらず機動力が高いプレイヤーの先行となる(players=[$p1.playerId, $p2.playerId], firstActivePlayerIdBySameSpeed=$firstActivePlayerIdBySameSpeed)",
+  ({ p1, p2, firstActivePlayerIdBySameSpeed }) => {
+    expect(getFirstTurnPlayer(p1, p2, firstActivePlayerIdBySameSpeed)).toBe("fast-player");
   },
 );
 
@@ -39,11 +39,13 @@ const sameSpeedPlayer1 = cratePlayer("same-speed-player1", 1000);
 const sameSpeedPlayer2: PlayerState = cratePlayer("same-speed-player2", 1000);
 
 test.each([
-  { random: 0, expected: "same-speed-player1" },
-  { random: 0.5, expected: "same-speed-player2" },
+  { firstActivePlayerIdBySameSpeed: "same-speed-player1", expected: "same-speed-player1" },
+  { firstActivePlayerIdBySameSpeed: "same-speed-player2", expected: "same-speed-player2" },
 ])(
-  "二人のプレイヤーで機動力が等しい場合、ランダム値から先行プレイヤーを決定する(random=$random)",
-  ({ random, expected }) => {
-    expect(getFirstTurnPlayer(sameSpeedPlayer1, sameSpeedPlayer2, random)).toBe(expected);
+  "二人のプレイヤーで機動力が等しい場合、ランダム値から先行プレイヤーを決定する(firstActivePlayerIdBySameSpeed=$firstActivePlayerIdBySameSpeed)",
+  ({ firstActivePlayerIdBySameSpeed, expected }) => {
+    expect(
+      getFirstTurnPlayer(sameSpeedPlayer1, sameSpeedPlayer2, firstActivePlayerIdBySameSpeed),
+    ).toBe(expected);
   },
 );
