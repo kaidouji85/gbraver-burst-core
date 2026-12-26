@@ -9,7 +9,7 @@ import { StartGame } from "./start-game";
  * @param playerIds 先行を判定する2人のプレイヤーID
  * @returns 先行になるプレイヤーID
  */
-type GetFirstActivePlayerBySameSpeed = (playerIds: [PlayerId, PlayerId]) => PlayerId;
+export type GetFirstActivePlayerBySameSpeed = (playerIds: [PlayerId, PlayerId]) => PlayerId;
 
 /** デフォルトの同一機動時の先行プレイヤー決定関数 */
 const defaultGetFirstActivePlayer: GetFirstActivePlayerBySameSpeed = ([playerIdA, playerIdB]) =>
